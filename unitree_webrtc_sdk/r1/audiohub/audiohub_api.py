@@ -21,8 +21,9 @@ AUDIOHUB_API_ID_UPLOAD_AUDIO_FILE = 2001
 """
 " limits
 """
-AUDIOHUB_MAX_FILE_SIZE = 14 * 1024 * 1024
-AUDIOHUB_SAMPLE_RATE = 16000     # library files are mono WAV; 16 kHz recommended
+AUDIOHUB_MAX_FILE_SIZE = 10 * 1000 * 1000   # bytes of WAV
+AUDIOHUB_MAX_DURATION = 180.0                # seconds
+AUDIOHUB_SAMPLE_RATE = 16000                 # library files are 16 kHz mono 16-bit WAV
 
 """
 " error code

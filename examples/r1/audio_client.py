@@ -1,10 +1,15 @@
-"""R1 speech, volume, head LED and audio library (voice + audiohub services)."""
+"""R1 speech, volume, head LED, file playback and audio library (voice + audiohub services).
 
+    python audio_client.py [audio_file]      # plays audio_file (wav, mp3, ...) when given
+"""
+
+import sys
 import time
 
 from unitree_webrtc_sdk import ChannelFactoryInitialize, ChannelSubscriber, RobotConnection
 from unitree_webrtc_sdk.r1.audio.r1_audio_api import TTS_SPEAKER_CHINESE, TTS_SPEAKER_ENGLISH
 from unitree_webrtc_sdk.r1.audio.r1_audio_client import AudioClient
+from unitree_webrtc_sdk.r1.audiohub.audio_player import AudioPlayer
 from unitree_webrtc_sdk.r1.audiohub.audiohub_client import AudioHubClient
 
 if __name__ == "__main__":
@@ -29,6 +34,10 @@ if __name__ == "__main__":
     for rgb in ((255, 0, 0), (0, 255, 0), (0, 0, 255), (0, 0, 0)):
         audio.LedControl(*rgb)
         time.sleep(0.5)
+
+    if len(sys.argv) > 1:
+        print("playing", sys.argv[1])
+        print("done:", AudioPlayer().Play(sys.argv[1]))
 
     hub = AudioHubClient()
     hub.Init()

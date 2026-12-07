@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "unitree-webrtc-sdk"
-version = "1.0.0"
+version = "1.1.0"
 authors = [
     {name = "legion1581", email = "legion1581@gmail.com"},
 ]
@@ -34,7 +34,8 @@ Community = "https://robolegion.com"
 
 [project.optional-dependencies]
 audio = [
-    "pydub",          # mp3/ogg -> wav for AudioHubClient uploads (needs ffmpeg)
+    "pydub",          # mp3/ogg -> wav for audio hub uploads (needs ffmpeg)
+    "audioop-lts; python_version >= '3.13'",   # pydub needs audioop, removed from Python 3.13
 ]
 video = [
     "opencv-python",  # only for the live-view example

@@ -39,7 +39,7 @@ class AsyncLocoClient(Client):
     async def GetFsmId(self) -> Tuple[int, Optional[int]]:
         """Current FSM id. Transitional states (Keep, MoveTo, SitDown, ...) answer
         7304; :class:`~unitree_webrtc_sdk.r1.loco.r1_loco_state.LocoStateMonitor`
-        reports every state."""
+        reports the others (SitDown pauses the topic)."""
         return await self._CallField(ROBOT_API_ID_LOCO_GET_FSM_ID, "data")
 
     # helpers: private, so the blocking twin's overrides never run inside a coroutine
@@ -60,7 +60,7 @@ class AsyncLocoClient(Client):
     async def SetVelocity(self, vx: float, vy: float, omega: float, duration: float = 1.0) -> int:
         """Velocity command held for ``duration`` seconds, then back to standing.
 
-        ``vx`` forward and ``vy`` left in m/s, ``omega`` yaw rate in rad/s. Acts
+        ``vx`` forward and ``vy`` left in m/s, ``omega`` yaw rate in rad/s (positive = left). Acts
         in the walking states (``R1_LOCOMOTION_FSM_IDS``), elsewhere it is
         ignored; the robot clamps the values to its limits. A new command
         replaces the previous one.
@@ -105,7 +105,8 @@ class AsyncLocoClient(Client):
         return await self.__fsm(R1_FSM_STAND_TO_LIE)
 
     async def SitDown(self) -> int:
-        """Sit down. Accepted only in Stance (from walking: 1001)."""
+        """Sit down, from Stance (from walking: 1001); Stance() stands up again.
+        While sitting, rt/sportmodestate sends no frames and GetFsmId answers 7304."""
         return await self.__fsm(R1_FSM_SIT_DOWN)
 
     async def Dance(self, fsm_id: int) -> int:

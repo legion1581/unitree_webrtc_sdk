@@ -1,11 +1,13 @@
 """Current FSM state of an R1, from ``rt/sportmodestate``.
 
 Each frame carries ``fsm_id`` (see :data:`~unitree_webrtc_sdk.r1.loco.r1_loco_api.R1_FSM_NAMES`),
-``fsm_mode``, ``task_id`` and ``task_time``. Unlike ``GetFsmId`` it reports every
-state, including the transitional ones.
+``fsm_mode``, ``task_id`` and ``task_time``. It also reports states that ``GetFsmId``
+hides (7304). While the robot sits (SitDown) the topic sends no frames; ``age``
+then grows.
 """
 
 import threading
+import time
 from typing import Callable, Optional
 
 from ...core.channel import ChannelSubscriber, resolve_connection
@@ -40,10 +42,16 @@ class LocoStateMonitor:
         self._cond = threading.Condition()
         self.fsm_id: Optional[int] = None
         self.state = None
+        self._last: Optional[float] = None
 
     @property
     def name(self) -> Optional[str]:
         return None if self.fsm_id is None else fsm_name(self.fsm_id)
+
+    @property
+    def age(self) -> Optional[float]:
+        """Seconds since the last frame (``None`` before the first one)."""
+        return None if self._last is None else time.monotonic() - self._last
 
     def Start(self, callback: Optional[Callable[[int, str], None]] = None) -> "LocoStateMonitor":
         self._callback = callback
@@ -69,6 +77,7 @@ class LocoStateMonitor:
         fid = int(fid)
         with self._cond:
             self.state = msg
+            self._last = time.monotonic()
             changed = fid != self.fsm_id
             self.fsm_id = fid
             self._cond.notify_all()

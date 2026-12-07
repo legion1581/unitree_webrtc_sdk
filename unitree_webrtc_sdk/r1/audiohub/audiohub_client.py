@@ -15,14 +15,15 @@ UPLOAD_CHUNK_SIZE = 16384   # base64 characters per upload request
 
 register_error_descriptions({
     AUDIOHUB_ERR_REJECTED: "Request rejected",
-    AUDIOHUB_ERR_FILE_TOO_BIG: "Audio file larger than 14 MiB (audiohub)",
+    AUDIOHUB_ERR_FILE_TOO_BIG: "Audio file larger than 10 MB (audiohub)",
     AUDIOHUB_ERR_NAME_NOT_UNIQUE: "An audio file with this name already exists (audiohub)",
 })
 
 
 def load_mono_wav(path_or_bytes, sample_rate: int = AUDIOHUB_SAMPLE_RATE) -> bytes:
-    """Return mono WAV bytes. A mono WAV passes through; anything else is
-    converted to mono ``sample_rate`` Hz with pydub (needs ffmpeg for mp3/ogg/...)."""
+    """Return 16-bit mono WAV bytes at ``sample_rate`` Hz, the format R1 plays.
+    A WAV already in that format passes through; anything else is converted with
+    pydub (needs ffmpeg for mp3/ogg/...)."""
     if isinstance(path_or_bytes, (bytes, bytearray)):
         data = bytes(path_or_bytes)
     else:
@@ -30,7 +31,7 @@ def load_mono_wav(path_or_bytes, sample_rate: int = AUDIOHUB_SAMPLE_RATE) -> byt
             data = f.read()
     try:
         with wave.open(io.BytesIO(data)) as w:
-            if w.getnchannels() == 1:
+            if w.getnchannels() == 1 and w.getsampwidth() == 2 and w.getframerate() == sample_rate:
                 return data
     except (wave.Error, EOFError):
         pass
@@ -87,7 +88,7 @@ class AsyncAudioHubClient(Client):
         """Add a file to the library.
 
         Args:
-            audio: path or bytes; stored as mono WAV (see :func:`load_mono_wav`).
+            audio: path or bytes; stored as 16 kHz mono WAV (see :func:`load_mono_wav`), at most 10 MB.
             name: library name (must be unique); default = file name without extension.
             progress: ``progress(sent_chunks, total_chunks)``.
 
