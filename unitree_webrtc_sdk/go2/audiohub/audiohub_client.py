@@ -10,11 +10,11 @@ from ...rpc.client import Client, make_blocking
 from ...rpc.internal import register_error_descriptions
 from .audiohub_api import *
 
-# Base64 characters per upload request, as the official app sends them.
+# Base64 characters per upload request.
 UPLOAD_CHUNK_SIZE = 16384
 
 register_error_descriptions({
-    AUDIOHUB_ERR_REJECTED: "Request rejected (audiohub)",
+    AUDIOHUB_ERR_REJECTED: "Request rejected",
     AUDIOHUB_ERR_FILE_TOO_BIG: "Audio file larger than 14 MiB (audiohub)",
     AUDIOHUB_ERR_NAME_NOT_UNIQUE: "An audio file with this name already exists (audiohub)",
 })
@@ -37,8 +37,7 @@ def load_wav(path_or_bytes) -> bytes:
 class AsyncAudioHubClient(Client):
     """Robot speaker: audio library, megaphone and built-in clips (``audiohub``).
 
-    Not part of the official Go2 Python SDK; method names follow the
-    firmware handlers. Player state is published on ``rt/audiohub/player/state``.
+    Player state is published on ``rt/audiohub/player/state``.
     """
 
     def __init__(self, connection: Optional[RobotConnection] = None):

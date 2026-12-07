@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/legion1581/unitree_webrtc_sdk/blob/master/docs/go2.md"><img src="https://img.shields.io/badge/Go2-supported-2ea44f" alt="Go2 supported"></a>
   <img src="https://img.shields.io/badge/G1-planned-lightgrey" alt="G1 planned">
-  <img src="https://img.shields.io/badge/R1-planned-lightgrey" alt="R1 planned">
+  <a href="https://github.com/legion1581/unitree_webrtc_sdk/blob/master/docs/r1.md"><img src="https://img.shields.io/badge/R1-supported-2ea44f" alt="R1 supported"></a>
   <img src="https://img.shields.io/badge/H2-planned-lightgrey" alt="H2 planned">
   <img src="https://img.shields.io/badge/As2-planned-lightgrey" alt="As2 planned">
 </p>
@@ -35,7 +35,7 @@ Every Unitree robot runs a `webrtc_bridge`, the channel the Unitree app uses. It
 |---|---|---|---|
 | Go2 (Air / Pro / EDU) | supported | [docs/go2.md](https://github.com/legion1581/unitree_webrtc_sdk/blob/master/docs/go2.md) | [Wiki · Go2](https://github.com/legion1581/unitree_webrtc_sdk/wiki/Go2) |
 | G1 | planned | | |
-| R1 | planned | | |
+| R1 (Air / Pro / EDU) | supported | [docs/r1.md](https://github.com/legion1581/unitree_webrtc_sdk/blob/master/docs/r1.md) | [Wiki · R1](https://github.com/legion1581/unitree_webrtc_sdk/wiki/R1) |
 | H2 | planned | | |
 | As2 | planned | | |
 
@@ -123,7 +123,7 @@ asyncio.run(main())
 
 ```python
 dog = RobotConnection(ip="192.168.123.161", aes_key="...", robot="Go2", name="dog").connect()
-humanoid = RobotConnection(ip="192.168.123.164", aes_key="...", robot="G1", name="humanoid").connect()
+humanoid = RobotConnection(ip="192.168.123.164", aes_key="...", robot="R1", name="humanoid").connect()
 
 dog_modes = MotionSwitcherClient(dog);           dog_modes.Init()
 humanoid_modes = MotionSwitcherClient(humanoid); humanoid_modes.Init()
@@ -150,6 +150,7 @@ python examples/common/async_client.py
 |---|---|
 | `examples/common/` | asyncio usage, multiple robots in one script, robot fault reports |
 | `examples/go2/` | Go2 services and streams; see [docs/go2.md](https://github.com/legion1581/unitree_webrtc_sdk/blob/master/docs/go2.md) |
+| `examples/r1/` | R1 motion, gestures, audio and state; see [docs/r1.md](https://github.com/legion1581/unitree_webrtc_sdk/blob/master/docs/r1.md) |
 
 ## Community
 

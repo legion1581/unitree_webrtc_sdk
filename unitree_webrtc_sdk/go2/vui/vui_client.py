@@ -6,7 +6,7 @@ from ...rpc.client import Client, make_blocking
 from ...rpc.internal import register_error_descriptions
 from .vui_api import *
 
-register_error_descriptions({VUI_ERR_FAILED: "Request rejected (vui: bad value, busy or not acknowledged)"})
+register_error_descriptions({VUI_ERR_FAILED: "Request rejected (bad value, busy or failed)"})
 
 
 class AsyncVuiClient(Client):
