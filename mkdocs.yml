@@ -1,0 +1,147 @@
+site_name: Unitree WebRTC SDK
+site_description: Python SDK for Unitree robots over WebRTC, with DDS-style service clients and channels.
+site_url: https://legion1581.github.io/unitree_webrtc_sdk/
+repo_url: https://github.com/legion1581/unitree_webrtc_sdk
+repo_name: legion1581/unitree_webrtc_sdk
+edit_uri: edit/master/docs/
+copyright: unitree_webrtc_sdk · <a href="https://robolegion.com">RoboLegion</a> · robot models © Unitree Robotics, BSD-3-Clause (<a href="/unitree_webrtc_sdk/assets/clips/NOTICE.txt">notice</a>)
+
+theme:
+  name: material
+  logo: assets/logo.svg
+  favicon: assets/favicon.png
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to system preference
+  font:
+    text: Inter
+    code: JetBrains Mono
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - navigation.instant
+    - navigation.tracking
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+    - content.action.edit
+
+extra_css:
+  - assets/extra.css
+
+extra_javascript:
+  - path: assets/clips/player.js
+    type: module
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/legion1581/unitree_webrtc_sdk
+    - icon: fontawesome/brands/python
+      link: https://pypi.org/project/unitree-webrtc-sdk/
+    - icon: material/web
+      link: https://robolegion.com
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.details
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+
+validation:
+  links:
+    anchors: warn
+
+nav:
+  - Home: index.md
+  - Guides:
+      - Getting Started: getting-started.md
+      - Core API: core-api.md
+      - Topics and Streams: topics-and-streams.md
+      - Porting from DDS: porting-from-dds.md
+      - Multi-Robot: multi-robot.md
+  - Go2:
+      - go2/index.md
+      - Guide: go2/guide.md
+      - Services:
+          - Sport: go2/sport.md
+          - Motion Switcher: go2/motion-switcher.md
+          - VUI: go2/vui.md
+          - Audio Hub: go2/audio-hub.md
+          - Video: go2/video.md
+          - Robot State: go2/robot-state.md
+          - Obstacles Avoid: go2/obstacles-avoid.md
+          - Config: go2/config.md
+          - Bash Runner: go2/bash-runner.md
+          - UWB Tracking: go2/uwb-tracking.md
+          - Programming Actuator: go2/programming-actuator.md
+          - 4G: go2/4g.md
+          - GPT: go2/gpt.md
+          - Pet: go2/pet.md
+          - Remote Connection: go2/remote-connection.md
+      - Streams:
+          - Media: go2/media.md
+          - Lidar: go2/lidar.md
+          - Wireless Controller: go2/wireless-controller.md
+          - Topics: go2/topics.md
+      - Error Codes: go2/error-codes.md
+  - R1:
+      - r1/index.md
+      - Guide: r1/guide.md
+      - Services:
+          - Loco: r1/loco.md
+          - Arm: r1/arm.md
+          - Audio: r1/audio.md
+          - Audio Hub: r1/audio-hub.md
+          - GPT: r1/gpt.md
+          - Motion Switcher: r1/motion-switcher.md
+          - Video: r1/video.md
+          - Robot State: r1/robot-state.md
+          - Config: r1/config.md
+          - Bash Runner: r1/bash-runner.md
+          - Robot Type: r1/robot-type.md
+          - Remote Connection: r1/remote-connection.md
+      - Streams:
+          - Media: r1/media.md
+          - Wireless Controller: r1/wireless-controller.md
+          - Topics: r1/topics.md
+      - Error Codes: r1/error-codes.md

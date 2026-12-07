@@ -1,0 +1,61 @@
+/* RoboLegion teal */
+:root, [data-md-color-scheme="default"] {
+  --md-primary-fg-color: #0e7c8a;
+  --md-primary-fg-color--light: #2a9aa8;
+  --md-primary-fg-color--dark: #0a5e69;
+  --md-accent-fg-color: #12a3b5;
+  --md-accent-fg-color--transparent: rgba(18, 163, 181, 0.1);
+}
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #0e7c8a;
+  --md-primary-fg-color--light: #2a9aa8;
+  --md-primary-fg-color--dark: #0a5e69;
+  --md-accent-fg-color: #3cc8d9;
+  --md-accent-fg-color--transparent: rgba(60, 200, 217, 0.1);
+  --md-default-bg-color: #12161c;
+  --md-typeset-a-color: #4fc3d2;
+}
+
+/* header logo: white helmet */
+.md-header__button.md-logo img, .md-header__button.md-logo svg { height: 1.7rem; width: auto; }
+
+/* hero */
+.hero { margin: -0.8rem 0 1.6rem; }
+.hero img { width: 100%; border-radius: 0.6rem; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18); }
+
+/* wide tables: allow horizontal scroll, keep code from wrapping mid-identifier */
+.md-typeset table:not([class]) { font-size: 0.68rem; }
+.md-typeset table:not([class]) code { white-space: nowrap; }
+
+/* grid cards on the home page */
+.md-typeset .grid.cards > ul > li { border-radius: 0.5rem; }
+.md-typeset .grid.cards > ul > li:hover { border-color: var(--md-accent-fg-color); }
+
+/* key/value tables written with an empty header row */
+.md-typeset table:not([class]) thead:not(:has(th:not(:empty))) { display: none; }
+
+/* ---- robot motion clips (assets/clips/player.js) ---- */
+.robot-clip { margin: 1em 0 1.4em; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 0.6rem;
+  overflow: hidden; background: var(--md-code-bg-color); max-width: 46rem; }
+.robot-clip__stage { position: relative; aspect-ratio: 16 / 9; cursor: grab; touch-action: pan-y; user-select: none; }
+.robot-clip__stage.is-dragging { cursor: grabbing; }
+.robot-clip__canvas { display: block; width: 100%; height: 100%; }
+.robot-clip__status { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; color: var(--md-default-fg-color--light); }
+.robot-clip__status[hidden] { display: none; }
+.robot-clip__hint { position: absolute; right: 0.6rem; top: 0.45rem; font-size: 0.55rem; letter-spacing: 0.02em;
+  color: var(--md-default-fg-color--light); opacity: 0.8; pointer-events: none; }
+.robot-clip__bar { display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0.7rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest); }
+.robot-clip__play { width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 0; cursor: pointer; padding: 0.3rem;
+  background: var(--md-primary-fg-color); display: flex; }
+.robot-clip__play svg { width: 100%; height: 100%; fill: #fff; }
+.robot-clip__seek { flex: 1; accent-color: var(--md-accent-fg-color); }
+.robot-clip__time { font-size: 0.6rem; font-variant-numeric: tabular-nums; color: var(--md-default-fg-color--light);
+  min-width: 5.5em; text-align: right; }
+.robot-clip__picker { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0.45rem 0.7rem 0.6rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest); }
+.robot-clip__picker button { font: inherit; font-size: 0.6rem; padding: 0.15rem 0.6rem; border-radius: 1rem; cursor: pointer;
+  border: 1px solid var(--md-default-fg-color--lighter); background: transparent; color: var(--md-default-fg-color); }
+.robot-clip__picker button:hover { border-color: var(--md-accent-fg-color); color: var(--md-accent-fg-color); }
+.robot-clip__picker button.is-active { background: var(--md-primary-fg-color); border-color: var(--md-primary-fg-color); color: #fff; }

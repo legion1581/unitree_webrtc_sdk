@@ -28,7 +28,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://github.com/legion1581/unitree_webrtc_sdk"
-Documentation = "https://github.com/legion1581/unitree_webrtc_sdk/wiki"
+Documentation = "https://legion1581.github.io/unitree_webrtc_sdk/"
 Issues = "https://github.com/legion1581/unitree_webrtc_sdk/issues"
 Community = "https://robolegion.com"
 

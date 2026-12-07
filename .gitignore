@@ -39,3 +39,6 @@ captured_image.jpg
 
 # Build output
 dist/
+
+# MkDocs build output
+site/

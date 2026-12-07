@@ -6,13 +6,13 @@
   <a href="https://pypi.org/project/unitree-webrtc-sdk/"><img src="https://img.shields.io/pypi/v/unitree-webrtc-sdk?label=PyPI&color=0e9fb8" alt="PyPI version"></a>
   <a href="https://pypi.org/project/unitree-webrtc-sdk/"><img src="https://img.shields.io/badge/python-3.10%2B-0e9fb8" alt="Python 3.10+"></a>
   <a href="https://github.com/legion1581/unitree_webrtc_sdk/blob/master/LICENSE"><img src="https://img.shields.io/github/license/legion1581/unitree_webrtc_sdk?color=0e9fb8" alt="License"></a>
-  <a href="https://github.com/legion1581/unitree_webrtc_sdk/wiki"><img src="https://img.shields.io/badge/docs-wiki-0e9fb8" alt="Wiki"></a>
+  <a href="https://legion1581.github.io/unitree_webrtc_sdk/"><img src="https://img.shields.io/badge/docs-site-0e9fb8" alt="Documentation"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/legion1581/unitree_webrtc_sdk/blob/master/docs/go2.md"><img src="https://img.shields.io/badge/Go2-supported-2ea44f" alt="Go2 supported"></a>
+  <a href="https://legion1581.github.io/unitree_webrtc_sdk/go2/"><img src="https://img.shields.io/badge/Go2-supported-2ea44f" alt="Go2 supported"></a>
   <img src="https://img.shields.io/badge/G1-planned-lightgrey" alt="G1 planned">
-  <a href="https://github.com/legion1581/unitree_webrtc_sdk/blob/master/docs/r1.md"><img src="https://img.shields.io/badge/R1-supported-2ea44f" alt="R1 supported"></a>
+  <a href="https://legion1581.github.io/unitree_webrtc_sdk/r1/"><img src="https://img.shields.io/badge/R1-supported-2ea44f" alt="R1 supported"></a>
   <img src="https://img.shields.io/badge/H2-planned-lightgrey" alt="H2 planned">
   <img src="https://img.shields.io/badge/As2-planned-lightgrey" alt="As2 planned">
 </p>
@@ -33,13 +33,13 @@ Every Unitree robot runs a `webrtc_bridge`, the channel the Unitree app uses. It
 
 | Robot | Status | Guide | API reference |
 |---|---|---|---|
-| Go2 (Air / Pro / EDU) | supported | [docs/go2.md](https://github.com/legion1581/unitree_webrtc_sdk/blob/master/docs/go2.md) | [Wiki · Go2](https://github.com/legion1581/unitree_webrtc_sdk/wiki/Go2) |
+| Go2 (Air / Pro / EDU) | supported | [Go2 guide](https://legion1581.github.io/unitree_webrtc_sdk/go2/guide/) | [Go2 services](https://legion1581.github.io/unitree_webrtc_sdk/go2/) |
 | G1 | planned | | |
-| R1 (Air / Pro / EDU) | supported | [docs/r1.md](https://github.com/legion1581/unitree_webrtc_sdk/blob/master/docs/r1.md) | [Wiki · R1](https://github.com/legion1581/unitree_webrtc_sdk/wiki/R1) |
+| R1 (Air / Pro / EDU) | supported | [R1 guide](https://legion1581.github.io/unitree_webrtc_sdk/r1/guide/) | [R1 services](https://legion1581.github.io/unitree_webrtc_sdk/r1/) |
 | H2 | planned | | |
 | As2 | planned | | |
 
-The **[Wiki](https://github.com/legion1581/unitree_webrtc_sdk/wiki)** documents every service, api_id, topic and error code, one section per robot. The SDK targets the latest firmware of each robot.
+The **[documentation site](https://legion1581.github.io/unitree_webrtc_sdk/)** documents every service, api_id, topic and error code, one section per robot, with 3D animations of the motion APIs. The SDK targets the latest firmware of each robot.
 
 ## Installation
 
@@ -149,8 +149,8 @@ python examples/common/async_client.py
 | Folder | |
 |---|---|
 | `examples/common/` | asyncio usage, multiple robots in one script, robot fault reports |
-| `examples/go2/` | Go2 services and streams; see [docs/go2.md](https://github.com/legion1581/unitree_webrtc_sdk/blob/master/docs/go2.md) |
-| `examples/r1/` | R1 motion, gestures, audio and state; see [docs/r1.md](https://github.com/legion1581/unitree_webrtc_sdk/blob/master/docs/r1.md) |
+| `examples/go2/` | Go2 services and streams; see the [Go2 guide](https://legion1581.github.io/unitree_webrtc_sdk/go2/guide/) |
+| `examples/r1/` | R1 motion, gestures, audio and state; see the [R1 guide](https://legion1581.github.io/unitree_webrtc_sdk/r1/guide/) |
 
 ## Community
 

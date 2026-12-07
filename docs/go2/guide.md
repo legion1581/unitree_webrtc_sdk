@@ -1,6 +1,6 @@
 # Unitree Go2
 
-Go2 Air, Pro and EDU are supported on the latest firmware. The full API reference (every api_id, request and response, error code and topic) is in the wiki: **[Go2](https://github.com/legion1581/unitree_webrtc_sdk/wiki/Go2)**.
+Go2 Air, Pro and EDU are supported on the latest firmware. The full API reference (every api_id, request and response, error code and topic) is in this section, starting with the [Go2 overview](index.md).
 
 ## Connecting
 
