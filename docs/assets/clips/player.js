@@ -4,6 +4,10 @@
 //
 // data-clips: comma-separated "file[:label]" (files in assets/clips/<robot>/<file>.clip). Several clips
 // get a picker. Drag to rotate, double-click to reset the view.
+//
+//   | `Hello()` <span class="clip-open" data-robot="go2" data-clips="hello:Hello"></span> | ... |
+//
+// marks a table row: clicking the row opens the player in a popup dialog.
 import * as THREE from './vendor/three.module.min.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 
@@ -145,6 +149,27 @@ async function getScene(robot) {
   for (const node of Object.values(bodies)) scene.add(node);
   scenes[robot] = { scene, bodies, spinners, sun, floorMat, grid };
   return scenes[robot];
+}
+
+// Props recorded with a clip (header "props": {body: [{box: half-sizes, pos, quat, rgba}]}, e.g. a chair).
+// Built once per robot scene and shown only while a clip that carries them is drawn.
+function propNode(s, name, geoms) {
+  if (!s.props) s.props = {};
+  if (!s.props[name]) {
+    const g = new THREE.Group();
+    for (const p of geoms) {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(2 * p.box[0], 2 * p.box[1], 2 * p.box[2]),
+        new THREE.MeshStandardMaterial({ color: new THREE.Color(p.rgba[0], p.rgba[1], p.rgba[2]), roughness: 0.7 }));
+      mesh.position.fromArray(p.pos);
+      mesh.quaternion.set(p.quat[1], p.quat[2], p.quat[3], p.quat[0]);
+      mesh.castShadow = mesh.receiveShadow = true;
+      g.add(mesh);
+    }
+    g.visible = false;
+    s.scene.add(g);
+    s.props[name] = g;
+  }
+  return s.props[name];
 }
 
 function themeColors() {
@@ -314,8 +339,13 @@ class ClipPlayer {
     const c = this.clip, d = c.data;
     if (this.mapFor !== c) {                 // clip body index -> scene node, by body name
       this.map = (c.bodies || []).map((n, i) => [i, s.bodies[n]]).filter(([, node]) => node);
+      this.props = Object.entries(c.props || {}).map(([n, geoms]) => [(c.bodies || []).indexOf(n), propNode(s, n, geoms)])
+        .filter(([i]) => i >= 0);
+      this.map = this.map.concat(this.props);
       this.mapFor = c;
     }
+    for (const node of Object.values(s.props || {})) node.visible = false;
+    for (const [, node] of this.props) node.visible = true;
     for (const [b, node] of this.map) {
       const o = (f * c.nbody + b) * 7;
       node.position.set(d[o] / 1000, d[o + 1] / 1000, d[o + 2] / 1000);
@@ -366,9 +396,65 @@ function loop(now) {
   raf = requestAnimationFrame(loop);
 }
 
+// ---- popup player: table rows marked <span class="clip-open" data-robot data-clips> open a dialog ----
+let dialog = null;
+
+function getDialog() {
+  if (dialog && document.body.contains(dialog)) return dialog;
+  dialog = document.createElement('dialog');
+  dialog.className = 'clip-dialog';
+  dialog.innerHTML = '<div class="clip-dialog__head"><span class="clip-dialog__title"></span>' +
+    '<button type="button" class="clip-dialog__close" aria-label="Close">&times;</button></div>' +
+    '<div class="clip-dialog__body"></div>';
+  dialog.querySelector('.clip-dialog__close').onclick = () => dialog.close();
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });   // backdrop
+  dialog.addEventListener('close', () => {
+    const p = dialog._player;
+    if (p) { p.stop(); players = players.filter(x => x !== p); dialog._player = null; }
+    dialog.querySelector('.clip-dialog__body').innerHTML = '';
+  });
+  document.body.append(dialog);
+  return dialog;
+}
+
+function openClip(marker) {
+  const d = getDialog();
+  if (d.open) d.close();
+  d.querySelector('.clip-dialog__title').textContent =
+    (marker.closest('td').querySelector('code') || {}).textContent || '';
+  const el = document.createElement('div');
+  el.className = 'robot-clip';
+  el.dataset.robot = marker.dataset.robot;
+  el.dataset.clips = marker.dataset.clips;
+  d.querySelector('.clip-dialog__body').append(el);
+  getRenderer();
+  const p = new ClipPlayer(el);
+  d._player = p;
+  players.push(p);
+  d.showModal();
+  p.start();
+  if (!raf) raf = requestAnimationFrame(loop);
+}
+
+function wireMarkers() {
+  document.querySelectorAll('.clip-open').forEach(m => {
+    const row = m.closest('tr');
+    if (!row || row._clipWired) return;
+    row._clipWired = true;
+    row.classList.add('has-clip');
+    m.setAttribute('role', 'button');
+    m.setAttribute('tabindex', '0');
+    m.title = 'Play the animation';
+    row.addEventListener('click', e => { if (!e.target.closest('a')) openClip(m); });
+    m.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openClip(m); } });
+  });
+}
+
 function scan() {
   if (observer) observer.disconnect();
   players = [];
+  if (dialog && dialog.open) dialog.close();
+  wireMarkers();
   const els = document.querySelectorAll('.robot-clip');
   if (!els.length) return;
   getRenderer();

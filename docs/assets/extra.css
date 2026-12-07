@@ -59,3 +59,27 @@
   border: 1px solid var(--md-default-fg-color--lighter); background: transparent; color: var(--md-default-fg-color); }
 .robot-clip__picker button:hover { border-color: var(--md-accent-fg-color); color: var(--md-accent-fg-color); }
 .robot-clip__picker button.is-active { background: var(--md-primary-fg-color); border-color: var(--md-primary-fg-color); color: #fff; }
+
+/* animation markers in API tables: the row opens a popup player */
+.clip-open { display: inline-flex; align-items: center; justify-content: center; width: 1.05rem; height: 1.05rem;
+  margin-left: 0.3rem; vertical-align: -0.2rem; border-radius: 50%; background: var(--md-primary-fg-color);
+  cursor: pointer; }
+.clip-open::before { content: ""; width: 0; height: 0; margin-left: 0.12rem;
+  border-style: solid; border-width: 0.22rem 0 0.22rem 0.36rem; border-color: transparent transparent transparent #fff; }
+.clip-open:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 2px; }
+.md-typeset table:not([class]) tr.has-clip { cursor: pointer; }
+.md-typeset table:not([class]) tr.has-clip:hover { background: color-mix(in srgb, var(--md-primary-fg-color) 9%, transparent); }
+.md-typeset table:not([class]) tr.has-clip:hover .clip-open { background: var(--md-accent-fg-color); }
+
+.clip-dialog { width: min(48rem, 94vw); padding: 0; border: 0; border-radius: 0.8rem; overflow: hidden;
+  background: var(--md-default-bg-color); color: var(--md-default-fg-color);
+  box-shadow: 0 1.2rem 3rem rgba(0, 0, 0, 0.35); }
+.clip-dialog::backdrop { background: rgba(10, 14, 20, 0.55); backdrop-filter: blur(2px); }
+.clip-dialog__head { display: flex; align-items: center; justify-content: space-between; padding: 0.45rem 0.6rem 0.45rem 0.9rem; }
+.clip-dialog__title { font-family: var(--md-code-font-family); font-size: 0.75rem; }
+.clip-dialog__close { font-size: 1.3rem; line-height: 1; width: 1.8rem; height: 1.8rem; border: 0; border-radius: 50%;
+  background: transparent; color: var(--md-default-fg-color--light); cursor: pointer; }
+.clip-dialog__close:focus { outline: none; }
+.clip-dialog__close:focus-visible { outline: 2px solid var(--md-accent-fg-color); }
+.clip-dialog__close:hover { background: var(--md-default-fg-color--lightest); color: var(--md-default-fg-color); }
+.clip-dialog__body .robot-clip { max-width: none; margin: 0; border: 0; border-top: 1px solid var(--md-default-fg-color--lightest); border-radius: 0; }

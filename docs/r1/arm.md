@@ -28,7 +28,7 @@ arm.ExecuteAction(99)                        # ... until released
 
 | Method | api_id | Parameter JSON | Returns | Notes |
 |---|---|---|---|---|
-| `ExecuteAction(action_id)` | 7106 | `{"action_id": int}` | code | Returns when the gesture has finished |
+| `ExecuteAction(action_id)` <span class="clip-open" data-robot="r1" data-clips="arm_two-hand_kiss:two-hand kiss,arm_left_kiss:left kiss,arm_right_kiss:right kiss,arm_hands_up:hands up,arm_clap:clap,arm_high_five:high five,arm_hug:hug,arm_reject:reject,arm_right_hand_up:right hand up,arm_x-ray:x-ray,arm_face_wave:face wave,arm_high_wave:high wave,arm_shake_hand:shake hand,arm_box_win_left:box win left,arm_box_win_right:box win right,arm_box_win_both:box win both,arm_right_arm_forward:right arm forward,arm_hand_on_heart:hand on heart,arm_hands_up_right:hands up right,arm_emphasize:emphasize,arm_forward_push:forward push"></span> | 7106 | `{"action_id": int}` | code | Returns when the gesture has finished |
 | `GetActionList()` | 7107 | – | `(code, [presets, taught])` | |
 | `ExecuteCustomAction(action_name)` | 7108 | `{"action_name": str}` | code | Returns after about 0.3 s; plays in the background |
 | `StopCustomAction()` | 7113 | – | code | |
@@ -41,34 +41,32 @@ arm.ExecuteAction(99)                        # ... until released
 
 ## Preset gestures
 
-<div class="robot-clip" data-robot="r1" data-clips="arm_two-hand_kiss:two-hand kiss,arm_left_kiss:left kiss,arm_right_kiss:right kiss,arm_hands_up:hands up,arm_clap:clap,arm_high_five:high five,arm_hug:hug,arm_reject:reject,arm_right_hand_up:right hand up,arm_x-ray:x-ray,arm_face_wave:face wave,arm_high_wave:high wave,arm_shake_hand:shake hand,arm_box_win_left:box win left,arm_box_win_right:box win right,arm_box_win_both:box win both,arm_right_arm_forward:right arm forward,arm_hand_on_heart:hand on heart,arm_hands_up_right:hands up right,arm_emphasize:emphasize,arm_forward_push:forward push"></div>
-
 `ExecuteAction(id)` plays a preset. `action_map` maps a short name to the id; `GetActionList()` reports the robot's own names.
 
 | id | `action_map` key | Name in `GetActionList` | Length (s) | Holds pose |
 |---|---|---|---|---|
 | 99 | `"release arm"` | `release_arm` | | releases a held pose |
-| 11 | `"two-hand kiss"` | `blow_kiss_with_both_hands` | 3.0 | no |
-| 12 | `"left kiss"` | `blow_kiss_with_left_hand` | 3.0 | no |
-| 13 | `"right kiss"` | `blow_kiss_with_right_hand` | 3.0 | no |
-| 15 | `"hands up"` | `both_hands_up` | 1.0 | yes |
-| 17 | `"clap"` | `clamp` | 2.2 | no |
-| 18 | `"high five"` | `high_five` | 1.0 | yes |
-| 19 | `"hug"` | `hug` | 2.0 | yes |
-| 22 | `"reject"` | `refuse` | 0.9 | yes |
-| 23 | `"right hand up"` | `right_hand_up` | 1.0 | yes |
-| 24 | `"x-ray"` | `ultraman_ray` | 2.1 | yes |
-| 25 | `"face wave"` | `wave_under_head` | 2.6 | no |
-| 26 | `"high wave"` | `wave_above_head` | 5.7 | no |
-| 27 | `"shake hand"` | `shake_hand` | 1.0 | yes |
-| 28 | `"box win left"` | `box_left_hand_win` | 1.0 | yes |
-| 29 | `"box win right"` | `box_right_hand_win` | 1.0 | yes |
-| 30 | `"box win both"` | `box_both_hand_win` | 2.5 | yes |
-| 31 | `"right arm forward"` | `extend_right_arm_forward` | 1.0 | yes |
-| 33 | `"hand on heart"` | `right_hand_on_heart` | 1.6 | yes |
-| 34 | `"hands up right"` | `both_hands_up_deviate_right` | 1.0 | yes |
-| 35 | `"emphasize"` | `emphasize` | 0.6 | yes |
-| 36 | `"forward push"` | `forward_push` | 1.5 | yes |
+| 11 | `"two-hand kiss"` <span class="clip-open" data-robot="r1" data-clips="arm_two-hand_kiss:two-hand kiss"></span> | `blow_kiss_with_both_hands` | 3.0 | no |
+| 12 | `"left kiss"` <span class="clip-open" data-robot="r1" data-clips="arm_left_kiss:left kiss"></span> | `blow_kiss_with_left_hand` | 3.0 | no |
+| 13 | `"right kiss"` <span class="clip-open" data-robot="r1" data-clips="arm_right_kiss:right kiss"></span> | `blow_kiss_with_right_hand` | 3.0 | no |
+| 15 | `"hands up"` <span class="clip-open" data-robot="r1" data-clips="arm_hands_up:hands up"></span> | `both_hands_up` | 1.0 | yes |
+| 17 | `"clap"` <span class="clip-open" data-robot="r1" data-clips="arm_clap:clap"></span> | `clamp` | 2.2 | no |
+| 18 | `"high five"` <span class="clip-open" data-robot="r1" data-clips="arm_high_five:high five"></span> | `high_five` | 1.0 | yes |
+| 19 | `"hug"` <span class="clip-open" data-robot="r1" data-clips="arm_hug:hug"></span> | `hug` | 2.0 | yes |
+| 22 | `"reject"` <span class="clip-open" data-robot="r1" data-clips="arm_reject:reject"></span> | `refuse` | 0.9 | yes |
+| 23 | `"right hand up"` <span class="clip-open" data-robot="r1" data-clips="arm_right_hand_up:right hand up"></span> | `right_hand_up` | 1.0 | yes |
+| 24 | `"x-ray"` <span class="clip-open" data-robot="r1" data-clips="arm_x-ray:x-ray"></span> | `ultraman_ray` | 2.1 | yes |
+| 25 | `"face wave"` <span class="clip-open" data-robot="r1" data-clips="arm_face_wave:face wave"></span> | `wave_under_head` | 2.6 | no |
+| 26 | `"high wave"` <span class="clip-open" data-robot="r1" data-clips="arm_high_wave:high wave"></span> | `wave_above_head` | 5.7 | no |
+| 27 | `"shake hand"` <span class="clip-open" data-robot="r1" data-clips="arm_shake_hand:shake hand"></span> | `shake_hand` | 1.0 | yes |
+| 28 | `"box win left"` <span class="clip-open" data-robot="r1" data-clips="arm_box_win_left:box win left"></span> | `box_left_hand_win` | 1.0 | yes |
+| 29 | `"box win right"` <span class="clip-open" data-robot="r1" data-clips="arm_box_win_right:box win right"></span> | `box_right_hand_win` | 1.0 | yes |
+| 30 | `"box win both"` <span class="clip-open" data-robot="r1" data-clips="arm_box_win_both:box win both"></span> | `box_both_hand_win` | 2.5 | yes |
+| 31 | `"right arm forward"` <span class="clip-open" data-robot="r1" data-clips="arm_right_arm_forward:right arm forward"></span> | `extend_right_arm_forward` | 1.0 | yes |
+| 33 | `"hand on heart"` <span class="clip-open" data-robot="r1" data-clips="arm_hand_on_heart:hand on heart"></span> | `right_hand_on_heart` | 1.6 | yes |
+| 34 | `"hands up right"` <span class="clip-open" data-robot="r1" data-clips="arm_hands_up_right:hands up right"></span> | `both_hands_up_deviate_right` | 1.0 | yes |
+| 35 | `"emphasize"` <span class="clip-open" data-robot="r1" data-clips="arm_emphasize:emphasize"></span> | `emphasize` | 0.6 | yes |
+| 36 | `"forward push"` <span class="clip-open" data-robot="r1" data-clips="arm_forward_push:forward push"></span> | `forward_push` | 1.5 | yes |
 
 Any other id returns `7402` (for example 20 and 21).
 

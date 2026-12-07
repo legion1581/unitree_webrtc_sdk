@@ -72,11 +72,11 @@ Every mode change is one request: `SetFsmId(id)` (api_id 7101). The helpers (`Da
 | Damp (1) | any state | |
 | ZeroTorque (0) | Damp | From walking: `1001` |
 | Stance (4) | Damp, walking, lying (after StandUp2Lie) | |
-| Start (811) | Stance | From Damp: `1001` |
+| Start (811) | Stance, SitDown | From Damp: `1001`. From SitDown the robot stands up off the chair and keeps balancing. |
 | Dance (602 ... 608) | Stance | Call `Dance` right after `Stance`. From walking: `1001`. All five end with the robot standing. |
 | SitDown (7) | Stance | From walking: `1001` |
 | StandUp2Lie (702) | walking | Lays the robot on its back, then switches to Damp by itself |
-| Lie2StandUp (701) | Stance, with the robot lying face up or face down | Get up: `Stance()`, then `Lie2StandUp()` |
+| Lie2StandUp (701) | Stance, with the robot lying face up or face down | Get up: `Stance()`, then `Lie2StandUp()`. Ends in walking (811) by itself. From Damp: `1001`. |
 
 Typical sequences:
 
@@ -87,9 +87,13 @@ loco.Damp(); loco.Stance(); loco.Start()
 # dance
 loco.Stance(); loco.Dance(R1_FSM_KUNG_FU)
 
+# sit on a chair behind the robot and stand up again
+loco.Stance(); loco.SitDown()
+loco.Start()                       # stands up and walks
+
 # lie down and get up again
 loco.StandUp2Lie()                 # ends in Damp
-loco.Stance(); loco.Lie2StandUp()
+loco.Stance(); loco.Lie2StandUp()  # ends in walking (811)
 ```
 
 ## API overview
@@ -98,17 +102,17 @@ loco.Stance(); loco.Lie2StandUp()
 |---|---|---|---|---|
 | `GetFsmId()` | 7001 | – | `(code, int)` (reply `{"data": id}`) | `7304` in states that do not report their id |
 | `SetFsmId(fsm_id)` | 7101 | `{"data": int}` | code | `1001` / `1002` / `1003`, see below |
-| `SetVelocity(vx, vy, omega, duration=1.0)` | 7105 | `{"velocity": [vx, vy, omega], "duration": s}` | code | Robot answers `127` when it accepts; the client returns 0 |
-| `Move(vx, vy, vyaw, continous_move=False)` | 7105 | as above, `duration` 1 s or 864000 s | code | |
+| `SetVelocity(vx, vy, omega, duration=1.0)` <span class="clip-open" data-robot="r1" data-clips="walk_forward:Forward,walk_back:Backward,walk_left:Side step left,turn_left:Turn left (+omega)"></span> | 7105 | `{"velocity": [vx, vy, omega], "duration": s}` | code | Robot answers `127` when it accepts; the client returns 0 |
+| `Move(vx, vy, vyaw, continous_move=False)` <span class="clip-open" data-robot="r1" data-clips="walk_forward:Forward,walk_back:Backward,walk_left:Side step left,turn_left:Turn left (+omega)"></span> | 7105 | as above, `duration` 1 s or 864000 s | code | |
 | `StopMove()` | 7105 | `{"velocity": [0, 0, 0], "duration": 1.0}` | code | |
 | `ZeroTorque()` | 7101 | `{"data": 0}` | code | |
 | `Damp()` | 7101 | `{"data": 1}` | code | |
 | `Stance()` / `StandUp()` | 7101 | `{"data": 4}` | code | |
 | `Start()` | 7101 | `{"data": 811}` | code | Air switches to 830 by itself |
-| `SitDown()` | 7101 | `{"data": 7}` | code | |
-| `Lie2StandUp()` | 7101 | `{"data": 701}` | code | |
-| `StandUp2Lie()` | 7101 | `{"data": 702}` | code | |
-| `Dance(fsm_id)` | 7101 | `{"data": fsm_id}` | code | `fsm_id` from `R1_DANCES` |
+| `SitDown()` <span class="clip-open" data-robot="r1" data-clips="sit_chair:SitDown → Start"></span> | 7101 | `{"data": 7}` | code | |
+| `Lie2StandUp()` <span class="clip-open" data-robot="r1" data-clips="get_up:Stance → Lie2StandUp"></span> | 7101 | `{"data": 701}` | code | |
+| `StandUp2Lie()` <span class="clip-open" data-robot="r1" data-clips="stand_up_to_lie:StandUp2Lie"></span> | 7101 | `{"data": 702}` | code | |
+| `Dance(fsm_id)` <span class="clip-open" data-robot="r1" data-clips="dance1:Dance1 602,dance2:Dance2 603,dance3:Dance3 604,kungfu:KungFu 607,dance5:Dance5 608"></span> | 7101 | `{"data": fsm_id}` | code | `fsm_id` from `R1_DANCES` |
 
 All other api_ids return `3203`, for example 7002 (GetFsmMode) and 7106.
 
@@ -156,8 +160,6 @@ Small reverse speeds (around -0.3 m/s) may not move the robot.
 
 ### Move(vx, vy, vyaw, continous_move=False)
 
-<div class="robot-clip" data-robot="r1" data-clips="walk_forward:Forward,walk_back:Backward,walk_left:Side step left,turn_left:Turn left"></div>
-
 `SetVelocity` with `duration` = 1 s, or with `continous_move=True` until the next command (`duration` 864000 s, `LOCO_CONTINUOUS_DURATION`). The argument name keeps the DDS spelling `continous_move`.
 
 ```python
@@ -186,23 +188,19 @@ Enters the balance controller for walking and running (811; Air 830). From here 
 
 ### Dance(fsm_id)
 
-<div class="robot-clip" data-robot="r1" data-clips="dance1:Dance1 602,dance2:Dance2 603,dance3:Dance3 604,kungfu:KungFu 607,dance5:Dance5 608"></div>
-
 Starts a dance from Stance: 602 Dance1, 603 Dance2 (Pro / EDU), 604 Dance3, 607 KungFu, 608 Dance5 (Pro / EDU). Call it right after `Stance()`. Each dance ends with the robot standing.
 
 ### SitDown()
 
-Sits the robot down on a chair placed behind it. Call it from Stance; from walking it returns `1001`.
+Sits the robot down on a chair placed behind it. Call it from Stance; from walking it returns `1001`. `Start()` stands the robot up from the chair straight into balanced walking.
 
 While the robot sits, `rt/sportmodestate` sends no frames (the last one still shows Stance, 4) and `GetFsmId` answers `7304`. Use `LocoStateMonitor.age` to see the pause.
 
 ### StandUp2Lie() / Lie2StandUp()
 
-<div class="robot-clip" data-robot="r1" data-clips="stand_up_to_lie:StandUp2Lie"></div>
-
 `StandUp2Lie()` (from walking) lays the robot on its back and ends in Damp by itself.
 
-`Lie2StandUp()` runs the get-up policy: it stands the robot up from lying face up or face down, for example after `StandUp2Lie()` or a fall. Call `Stance()` first, then `Lie2StandUp()`.
+`Lie2StandUp()` runs the get-up policy: it stands the robot up from lying face up or face down, for example after `StandUp2Lie()` or a fall. Call `Stance()` first, then `Lie2StandUp()`; from Damp it returns `1001`. The robot is up in about 4 s and switches to walking (811) by itself, so no `Start()` is needed.
 
 ## LocoStateMonitor
 

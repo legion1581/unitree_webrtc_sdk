@@ -63,7 +63,7 @@ loco.Stance()
 loco.Dance(R1_FSM_KUNG_FU)                  # 602, 603, 604, 607, 608
 ```
 
-`StandUp2Lie` (702) lays the robot on its back and ends in Damp; `Stance` then `Lie2StandUp` (701) gets it up. `SitDown` (7) sits the robot down from Stance (from Locomotion it returns 1001); `Stance` stands it up again.
+`StandUp2Lie` (702) lays the robot on its back and ends in Damp; `Stance` then `Lie2StandUp` (701) gets it up and into walking (811). `SitDown` (7) sits the robot down on a chair behind it, from Stance (from Locomotion it returns 1001); `Start` stands it up again.
 
 `rt/sportmodestate` reports the current FSM id; `GetFsmId` answers 7304 in transitional states (MoveTo, Keep, SitDown). While the robot sits, `rt/sportmodestate` pauses: no frames arrive until it leaves SitDown, and `LocoStateMonitor.age` grows.
 

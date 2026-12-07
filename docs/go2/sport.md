@@ -76,45 +76,45 @@ All methods return the RPC code (`0` = accepted). Getters return `(code, value)`
 
 | Method | api_id | Parameter JSON | Returns | Module | Notes |
 |---|---|---|---|---|---|
-| `Damp()` | 1001 | – | code | both | Motors passive. Priority 1. |
+| `Damp()` <span class="clip-open" data-robot="go2" data-clips="damp:Damp"></span> | 1001 | – | code | both | Motors passive. Priority 1. |
 | `BalanceStand()` | 1002 | – | code | both | See [details](#balancestand). |
 | `StopMove()` | 1003 | – | code | both | Back to `FreeWalk`. Priority 1. |
-| `StandUp()` | 1004 | – | code | both | Stand with locked joints. |
-| `StandDown()` | 1005 | – | code | both | Lie down. |
-| `RecoveryStand()` | 1006 | – | code | AI | Get up into `FreeWalk`. |
-| `Euler(roll, pitch, yaw)` | 1007 | `{"x": roll, "y": pitch, "z": yaw}` | code | classic | Body attitude in pose, rad. |
-| `Move(vx, vy, vyaw)` | 1008 | `{"x": vx, "y": vy, "z": vyaw}` | code | both | No reply. Resend at >= 20 Hz. |
-| `Sit()` | 1009 | – | code | classic | Replies when seated (<= 5 s). |
-| `RiseSit()` | 1010 | – | code | classic | Replies when up (<= 5 s). |
+| `StandUp()` <span class="clip-open" data-robot="go2" data-clips="stand_down_up:StandDown → StandUp"></span> | 1004 | – | code | both | Stand with locked joints. |
+| `StandDown()` <span class="clip-open" data-robot="go2" data-clips="stand_down_up:StandDown → StandUp"></span> | 1005 | – | code | both | Lie down. |
+| `RecoveryStand()` <span class="clip-open" data-robot="go2" data-clips="recovery_stand:RecoveryStand from the back"></span> | 1006 | – | code | AI | Get up into `FreeWalk`, also from lying on the back. |
+| `Euler(roll, pitch, yaw)` <span class="clip-open" data-robot="go2" data-clips="pose:Pose + Euler"></span> | 1007 | `{"x": roll, "y": pitch, "z": yaw}` | code | classic | Body attitude in pose, rad. |
+| `Move(vx, vy, vyaw)` <span class="clip-open" data-robot="go2" data-clips="walk_forward:Forward 0.6 m/s,walk_back:Backward,walk_left:Sideways left,turn_left:Turn left (+vyaw)"></span> | 1008 | `{"x": vx, "y": vy, "z": vyaw}` | code | both | No reply. Resend at >= 20 Hz. |
+| `Sit()` <span class="clip-open" data-robot="go2" data-clips="sit:Sit → RiseSit"></span> | 1009 | – | code | classic | Replies when seated (<= 5 s). |
+| `RiseSit()` <span class="clip-open" data-robot="go2" data-clips="sit:Sit → RiseSit"></span> | 1010 | – | code | classic | Replies when up (<= 5 s). |
 | `SpeedLevel(level)` | 1015 | `{"data": int}` | code | AI | Only `1` (fast) or `-1` (slow). |
-| `Hello()` | 1016 | – | code | classic | Wave; about 5 s. |
-| `Stretch()` | 1017 | – | code | classic | <= 7 s. |
+| `Hello()` <span class="clip-open" data-robot="go2" data-clips="hello:Hello"></span> | 1016 | – | code | classic | Wave; about 5 s. |
+| `Stretch()` <span class="clip-open" data-robot="go2" data-clips="stretch:Stretch"></span> | 1017 | – | code | classic | <= 7 s. |
 | `ContinuousGait(flag)` *(extension)* | 1019 | `{"data": bool}` | code | classic | Sets the continuous-gait flag. |
-| `Content()` | 1020 | – | code | classic | "Happy" gesture, <= 6 s. |
-| `Dance1()` | 1022 | – | code | classic | About 18 s; can answer `4201`, see above. |
-| `Dance2()` | 1023 | – | code | classic | Answers `4201` after 40 s, see above. |
+| `Content()` <span class="clip-open" data-robot="go2" data-clips="content:Content"></span> | 1020 | – | code | classic | "Happy" gesture, <= 6 s. |
+| `Dance1()` <span class="clip-open" data-robot="go2" data-clips="dance1:Dance1"></span> | 1022 | – | code | classic | About 18 s; can answer `4201`, see above. |
+| `Dance2()` <span class="clip-open" data-robot="go2" data-clips="dance2:Dance2"></span> | 1023 | – | code | classic | Answers `4201` after 40 s, see above. |
 | `GetSpeedLevel()` *(extension)* | 1026 | – | `(code, 1 \| -1)` | AI | |
 | `SwitchJoystick(on)` | 1027 | `{"data": bool}` | code | both | `False`: ignore the physical remote's sticks. |
-| `Pose(flag)` | 1028 | `{"data": bool}` (flag ignored) | code | classic | Always enters pose. Leave with `StopMove`. |
-| `Scrape()` | 1029 | – | code | classic | Bow; <= 8 s. |
-| `FrontFlip()` | 1030 | – | code | AI | Gated. Replies at once; flip about 3 s. |
-| `FrontJump()` | 1031 | – | code | classic | <= 4 s. |
-| `FrontPounce()` | 1032 | – | code | classic | "Lean on wall" motion on mcf, <= 4 s. |
+| `Pose(flag)` <span class="clip-open" data-robot="go2" data-clips="pose:Pose + Euler"></span> | 1028 | `{"data": bool}` (flag ignored) | code | classic | Always enters pose. Leave with `StopMove`. |
+| `Scrape()` <span class="clip-open" data-robot="go2" data-clips="scrape:Scrape"></span> | 1029 | – | code | classic | Bow; <= 8 s. |
+| `FrontFlip()` <span class="clip-open" data-robot="go2" data-clips="front_flip:FrontFlip"></span> | 1030 | – | code | AI | Gated. Replies at once; flip about 3 s. |
+| `FrontJump()` <span class="clip-open" data-robot="go2" data-clips="front_jump:FrontJump"></span> | 1031 | – | code | classic | <= 4 s. |
+| `FrontPounce()` <span class="clip-open" data-robot="go2" data-clips="front_pounce:FrontPounce"></span> | 1032 | – | code | classic | "Lean on wall" motion on mcf, <= 4 s. |
 | `GetState(keys=None)` *(extension)* | 1034 | `[keys...]` | `(0, None)` | both | Returns no data on mcf. |
 | `Heart()` | 1036 | – | code | classic | Paw heart; <= 9 s. |
-| `StaticWalk()` | 1061 | – | code | classic | Regular walking gait. |
-| `TrotRun()` | 1062 | – | code | classic | Regular running gait. |
+| `StaticWalk()` <span class="clip-open" data-robot="go2" data-clips="static_walk:StaticWalk"></span> | 1061 | – | code | classic | Regular walking gait. |
+| `TrotRun()` <span class="clip-open" data-robot="go2" data-clips="trot_run:TrotRun"></span> | 1062 | – | code | classic | Regular running gait. |
 | `EconomicGait()` | 1063 | – | code | classic | Endurance gait. |
-| `LeftFlip()` | 2041 | – | code | AI | Gated. Replies at once; flip about 3 s. |
-| `BackFlip()` | 2043 | – | code | AI | Gated. Replies at once; flip about 3 s. |
-| `HandStand(flag)` | 2044 | `{"data": bool}` | code | AI | Gated. |
+| `LeftFlip()` <span class="clip-open" data-robot="go2" data-clips="left_flip:LeftFlip"></span> | 2041 | – | code | AI | Gated. Replies at once; flip about 3 s. |
+| `BackFlip()` <span class="clip-open" data-robot="go2" data-clips="back_flip:BackFlip"></span> | 2043 | – | code | AI | Gated. Replies at once; flip about 3 s. |
+| `HandStand(flag)` <span class="clip-open" data-robot="go2" data-clips="hand_stand:HandStand"></span> | 2044 | `{"data": bool}` | code | AI | Gated. |
 | `FreeWalk()` | 2045 | – | code | AI | Default AI walking ("agile" mode). |
-| `FreeBound(flag)` | 2046 | `{"data": bool}` | code | AI | Gated. Bounding gait. |
-| `FreeJump(flag)` | 2047 | `{"data": bool}` | code | AI | Gated. Jumping gait. |
+| `FreeBound(flag)` <span class="clip-open" data-robot="go2" data-clips="free_bound:FreeBound"></span> | 2046 | `{"data": bool}` | code | AI | Gated. Bounding gait. |
+| `FreeJump(flag)` <span class="clip-open" data-robot="go2" data-clips="free_jump:FreeJump"></span> | 2047 | `{"data": bool}` | code | AI | Gated. Jumping gait. |
 | `FreeAvoid(flag)` | 2048 | `{"data": bool}` | code | AI | Gated. Avoidance mode. |
 | `ClassicWalk(flag)` | 2049 | `{"data": bool}` | code | AI | "Walk Stair" in the app. |
-| `WalkUpright(flag)` | 2050 | `{"data": bool}` | code | AI | Gated. Walk on the hind legs. |
-| `CrossStep(flag)` | 2051 | `{"data": bool}` | code | AI | Gated. |
+| `WalkUpright(flag)` <span class="clip-open" data-robot="go2" data-clips="walk_upright:WalkUpright"></span> | 2050 | `{"data": bool}` | code | AI | Gated. Walk on the hind legs. |
+| `CrossStep(flag)` <span class="clip-open" data-robot="go2" data-clips="cross_step:CrossStep"></span> | 2051 | `{"data": bool}` | code | AI | Gated. |
 | `AutoRecoverySet(enabled)` | 2054 | `{"data": bool}` | code | AI | Also `AutoRecoverSet(flag)` (C++ spelling). |
 | `AutoRecoveryGet()` | 2055 | – | `(code, bool)` | AI | Also `AutoRecoverGet()`. |
 | `ForceFollow(flag)` *(extension)* | 2056 | `{"data": bool}` | code | AI | Leash mode. Alias `LeadFollow(flag)`. |
@@ -140,8 +140,6 @@ Reachable with `sport.CallApi(api_id, parameter)`:
 
 ### Damp
 
-<div class="robot-clip" data-robot="go2" data-clips="damp:Damp"></div>
-
 Puts all joint motors in a passive (damping) state: the robot sinks to the ground. Use it as an emergency stop. It is accepted in every state and sent with priority 1.
 
 ### BalanceStand
@@ -157,16 +155,12 @@ Cancels a gesture that is waiting to finish, resets the move/Euler/pose set-poin
 
 ### StandUp / StandDown
 
-<div class="robot-clip" data-robot="go2" data-clips="stand_down_up:StandDown → StandUp"></div>
-
 - `StandUp()`: stand with joints locked (from lying, damping or standing). Already in StandUp: returns 0. Replies when done (<= 3 s).
 - `StandDown()`: lie down. In the AI module, from walking the robot first returns to FreeWalk (<= 2 s) and lies down only if the remote's sticks are released (< 0.5). Otherwise it returns `-1`. Already lying or damping: does nothing. Replies when done (<= 3 s).
 
 ### RecoveryStand
 
-<div class="robot-clip" data-robot="go2" data-clips="recovery_stand:RecoveryStand from lying"></div>
-
-Gets the robot up from lying or fallen into `FreeWalk`. Already in FreeWalk: returns 0. It belongs to the AI module, so calling it in the classic module switches modules.
+Gets the robot up from lying or fallen into `FreeWalk`. Flipped onto its back, the robot first rolls over onto its feet, then stands. Already in FreeWalk: returns 0. It belongs to the AI module, so calling it in the classic module switches modules.
 
 ### Euler(roll, pitch, yaw)
 
@@ -175,8 +169,6 @@ Sets the body attitude set-point (radians) used in pose / balance stand. Officia
 Gestures check the posture: while an Euler set-point is larger than 0.05 rad, `Sit`, `RiseSit`, `Hello`, `FrontJump` and `FrontPounce` return **`4206`**. Reset with `Euler(0, 0, 0)` or `StopMove()` first.
 
 ### Move(vx, vy, vyaw)
-
-<div class="robot-clip" data-robot="go2" data-clips="walk_forward:Forward 0.6 m/s,walk_back:Backward,walk_left:Sideways left,turn_left:Turn left (+vyaw)"></div>
 
 Velocity command in the body frame: m/s, m/s, rad/s. Official ranges: vx -2.5 to 3.8 m/s, vy ±1.0 m/s, vyaw ±4 rad/s.
 
@@ -200,8 +192,6 @@ walk(sport, 0.4, 0.0, 0.0, 2.0)       # 0.4 m/s forward for 2 s
 
 ### Sit / RiseSit
 
-<div class="robot-clip" data-robot="go2" data-clips="sit:Sit → RiseSit"></div>
-
 `Sit()` sits down from standing. `RiseSit()` stands up from sitting. Both need a level body (Euler set-points within 0.05 rad, else `4206`) and reply when finished (<= 5 s). `RiseSit` outside the sitting state returns `-1`.
 
 ### SpeedLevel(level) / GetSpeedLevel()
@@ -209,8 +199,6 @@ walk(sport, 0.4, 0.0, 0.0, 2.0)       # 0.4 m/s forward for 2 s
 Speed range of the AI walking modes: **`1` = fast, `-1` = slow.** Any other value, including `0`, returns `-1`. The official docs list `0` as "normal", but mcf refuses it. `GetSpeedLevel()` returns `(0, 1)` for fast and `(0, -1)` for slow or when the robot is not walking.
 
 ### Gestures
-
-<div class="robot-clip" data-robot="go2" data-clips="hello:Hello,stretch:Stretch,content:Content,scrape:Scrape,front_jump:FrontJump,front_pounce:FrontPounce,dance1:Dance1,dance2:Dance2"></div>
 
 `Hello`, `Stretch`, `Content`, `Scrape`, `Heart`, `Dance1`, `Dance2`, `FrontJump`, `FrontPounce` run a scripted motion in the classic module and reply when it is finished.
 
@@ -232,8 +220,6 @@ On mcf, `FrontPounce` (1032) performs the "lean on wall" motion.
 
 ### Pose(flag)
 
-<div class="robot-clip" data-robot="go2" data-clips="pose:Pose + Euler roll / pitch / yaw"></div>
-
 Enters pose mode (balance stand with attitude control through `Euler`). **On mcf the flag is ignored: `Pose(False)` also enters pose.** Leave pose with `StopMove()` (or a gait or AI-mode call). Accepted from StandUp, FreeWalk and slow walking. In pose already: returns 0. Other states: `-1`.
 
 ```python
@@ -245,8 +231,6 @@ sport.StopMove()                # leave pose
 ```
 
 ### StaticWalk / TrotRun / EconomicGait
-
-<div class="robot-clip" data-robot="go2" data-clips="static_walk:StaticWalk,trot_run:TrotRun"></div>
 
 Switch to the classic walking gaits: regular walk, regular run and endurance gait. They need the robot standing. Drive them with `Move`. On `rt/sportmodestate` all three report BalanceStand (1013). See [Current motion mode](#current-motion-mode).
 
@@ -260,13 +244,9 @@ Sets the classic module's continuous-gait flag (keep stepping while standing sti
 
 ### Flips: FrontFlip, BackFlip, LeftFlip
 
-<div class="robot-clip" data-robot="go2" data-clips="front_flip:FrontFlip,back_flip:BackFlip,left_flip:LeftFlip"></div>
-
 Gated. Accepted directly from StandUp, FreeWalk, ClassicWalk and RageMode. From another AI mode, the robot first returns to FreeWalk (<= 2 s, then 0.5 s settle). The call **replies immediately** and the flip takes about 3 s. Wait at least that long before the next command. `RightFlip` (2042) is accepted but does nothing on mcf.
 
 ### AI modes
-
-<div class="robot-clip" data-robot="go2" data-clips="hand_stand:HandStand,walk_upright:WalkUpright,free_bound:FreeBound,free_jump:FreeJump,cross_step:CrossStep"></div>
 
 `HandStand`, `FreeBound`, `FreeJump`, `FreeAvoid`, `ClassicWalk`, `WalkUpright`, `CrossStep`, `ForceFollow`, `RageMode` take a flag:
 
@@ -278,13 +258,13 @@ All except `ClassicWalk` and `ForceFollow` are gated. Most AI modes (all except 
 | Method | Mode |
 |---|---|
 | `FreeWalk()` | Default AI walking (no flag) |
-| `FreeBound(flag)` | Bounding gait |
-| `FreeJump(flag)` | Jumping gait |
+| `FreeBound(flag)` <span class="clip-open" data-robot="go2" data-clips="free_bound:FreeBound"></span> | Bounding gait |
+| `FreeJump(flag)` <span class="clip-open" data-robot="go2" data-clips="free_jump:FreeJump"></span> | Jumping gait |
 | `FreeAvoid(flag)` | Walking with obstacle avoidance |
 | `ClassicWalk(flag)` | Stair-capable gait ("Walk Stair" in the app) |
-| `HandStand(flag)` | Hand stand (front legs). Entered from StandUp, FreeWalk, ClassicWalk or RageMode with the sticks idle. |
-| `WalkUpright(flag)` | Stand and walk on the hind legs ("BackStand") |
-| `CrossStep(flag)` | Cross-step gait |
+| `HandStand(flag)` <span class="clip-open" data-robot="go2" data-clips="hand_stand:HandStand"></span> | Hand stand (front legs). Entered from StandUp, FreeWalk, ClassicWalk or RageMode with the sticks idle. |
+| `WalkUpright(flag)` <span class="clip-open" data-robot="go2" data-clips="walk_upright:WalkUpright"></span> | Stand and walk on the hind legs ("BackStand") |
+| `CrossStep(flag)` <span class="clip-open" data-robot="go2" data-clips="cross_step:CrossStep"></span> | Cross-step gait |
 | `ForceFollow(flag)` / `LeadFollow(flag)` | Leash mode: the robot follows when pulled ("Leash" in the app) |
 | `RageMode(flag)` | Aggressive fast walking, driven only by the remote's sticks |
 
