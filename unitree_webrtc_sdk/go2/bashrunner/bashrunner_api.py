@@ -17,7 +17,7 @@ ASSISTANT_RECORDER_API_ID_READ = 1001
 ASSISTANT_RECORDER_API_ID_WRITE = 1002
 
 """
-" whitelisted scripts on Go2 1.1.15 (anything else gets no reply)
+" whitelisted scripts (anything else gets no reply)
 """
 # read-only information
 BASHRUNNER_SCRIPTS_INFO = (

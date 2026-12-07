@@ -57,8 +57,8 @@ class RobotConnection:
             discovery and as the default ``name``.
         method: ``"LocalSTA"`` (default), ``"LocalAP"`` or ``"Remote"``, or a
             ``WebRTCConnectionMethod``.
-        aes_key: Per-robot 128-bit key as 32 hex chars. Required by Go2
-            firmware >= 1.1.15, G1 >= 1.5.1 and every R1 for the LAN flow.
+        aes_key: Per-robot 128-bit key as 32 hex chars. Required by Go2,
+            G1 and R1 for local (AP / STA) connections.
         username, password: Unitree account, needed for Remote only.
         region: ``"global"`` or ``"cn"`` cloud (Remote only).
         robot: Robot model, a :class:`RobotType` or its name.

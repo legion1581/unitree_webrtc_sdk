@@ -20,7 +20,7 @@ register_error_descriptions({
 class AsyncMotionSwitcherClient(Client):
     """Select the locomotion stack (``motion_switcher``). Async twin of :class:`MotionSwitcherClient`.
 
-    Go2 1.1.15 has a single mode, ``"mcf"``; older firmware also had ``"normal"`` and ``"ai"``.
+    Go2 has a single mode, ``"mcf"``.
     """
 
     def __init__(self, connection: Optional[RobotConnection] = None):

@@ -1,10 +1,10 @@
 # Unitree Go2
 
-Go2 Air, Pro and EDU are supported on firmware **1.1.15**. The full API reference (every api_id, request and response, error code and topic) is in the wiki: **[Go2 · firmware 1.1.15](https://github.com/legion1581/unitree_webrtc_sdk/wiki/Go2-1.1.15)**.
+Go2 Air, Pro and EDU are supported on the latest firmware. The full API reference (every api_id, request and response, error code and topic) is in the wiki: **[Go2](https://github.com/legion1581/unitree_webrtc_sdk/wiki/Go2)**.
 
 ## Connecting
 
-Firmware 1.1.15 needs the robot's AES-128 key (`aes_key`, 32 hex chars) for local connections:
+Local connections need the robot's AES-128 key (`aes_key`, 32 hex chars) for local connections:
 
 ```python
 from unitree_webrtc_sdk import RobotConnection, ChannelFactoryInitialize
@@ -50,7 +50,7 @@ sport.Move(0.3, 0.0, 0.0)                   # velocity command, re-send at >= 20
 sport.StopMove()                            # also interrupts a running gesture
 ```
 
-The method names and arguments are those of `unitree_sdk2py.go2.sport.sport_client.SportClient`. The client also has the firmware's extra modes: `RecoveryStand`, `ContinuousGait`, `GetSpeedLevel`, `ForceFollow`, `RageMode` and more.
+The method names and arguments are those of `unitree_sdk2py.go2.sport.sport_client.SportClient`. The client also has the robot's extra modes: `RecoveryStand`, `ContinuousGait`, `GetSpeedLevel`, `ForceFollow`, `RageMode` and more.
 
 ### Current motion mode
 

@@ -1,7 +1,7 @@
-"""Go2 ``sport`` service, MCF id space (firmware >= 1.1.7; verified on 1.1.15, mcf 1.0.0.75).
+"""Go2 ``sport`` service (served by ``mcf``).
 
 Names follow ``unitree_sdk2py.go2.sport.sport_api``; ids marked *extension* are
-served by the firmware but absent from the official SDK.
+served by the robot but absent from the official SDK.
 """
 
 """

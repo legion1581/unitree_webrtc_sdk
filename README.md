@@ -31,15 +31,15 @@ Every Unitree robot runs a `webrtc_bridge`, the channel the Unitree app uses. It
 
 ## Supported robots
 
-| Robot | Firmware | Status | Guide | API reference |
-|---|---|---|---|---|
-| Go2 (Air / Pro / EDU) | 1.1.15 | supported | [docs/go2.md](https://github.com/legion1581/unitree_webrtc_sdk/blob/master/docs/go2.md) | [Wiki · Go2 1.1.15](https://github.com/legion1581/unitree_webrtc_sdk/wiki/Go2-1.1.15) |
-| G1 | – | planned | | |
-| R1 | – | planned | | |
-| H2 | – | planned | | |
-| As2 | – | planned | | |
+| Robot | Status | Guide | API reference |
+|---|---|---|---|
+| Go2 (Air / Pro / EDU) | supported | [docs/go2.md](https://github.com/legion1581/unitree_webrtc_sdk/blob/master/docs/go2.md) | [Wiki · Go2](https://github.com/legion1581/unitree_webrtc_sdk/wiki/Go2) |
+| G1 | planned | | |
+| R1 | planned | | |
+| H2 | planned | | |
+| As2 | planned | | |
 
-The **[Wiki](https://github.com/legion1581/unitree_webrtc_sdk/wiki)** documents every service, api_id, topic and error code, one section per robot firmware.
+The **[Wiki](https://github.com/legion1581/unitree_webrtc_sdk/wiki)** documents every service, api_id, topic and error code, one section per robot. The SDK targets the latest firmware of each robot.
 
 ## Installation
 
@@ -83,7 +83,7 @@ RobotConnection.from_env()                                             # UNITREE
 | Argument | |
 |---|---|
 | `robot` | `"Go2"`, `"G1"`, `"R1"`, `"H2"` or `"As2"` (default `"Go2"`) |
-| `aes_key` | the robot's AES-128 key, 32 hex chars, required by recent firmware for local connections |
+| `aes_key` | the robot's AES-128 key, 32 hex chars, required for local connections |
 | `method` | `"sta"` (default, same network), `"ap"` (robot's Wi-Fi AP) or `"remote"` (through Unitree's servers) |
 | `request_timeout` | default RPC timeout in seconds; `client.SetTimeout()` overrides it per client |
 
