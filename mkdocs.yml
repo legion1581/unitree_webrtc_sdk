@@ -8,10 +8,10 @@ copyright: unitree_webrtc_sdk · <a href="https://robolegion.com">RoboLegion</a>
 
 theme:
   name: material
-  logo: assets/logo.svg
-  favicon: assets/favicon.png
   icon:
+    logo: material/robot-outline
     repo: fontawesome/brands/github
+  favicon: assets/favicon.svg
   palette:
     - media: "(prefers-color-scheme)"
       toggle:

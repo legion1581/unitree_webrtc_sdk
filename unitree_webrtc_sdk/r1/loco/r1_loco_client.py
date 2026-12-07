@@ -105,7 +105,7 @@ class AsyncLocoClient(Client):
         return await self.__fsm(R1_FSM_STAND_TO_LIE)
 
     async def SitDown(self) -> int:
-        """Sit down, from Stance (from walking: 1001); Stance() stands up again.
+        """Sit down on a chair placed behind the robot, from Stance (from walking: 1001).
         While sitting, rt/sportmodestate sends no frames and GetFsmId answers 7304."""
         return await self.__fsm(R1_FSM_SIT_DOWN)
 

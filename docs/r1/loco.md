@@ -51,11 +51,11 @@ Every mode change is one request: `SetFsmId(id)` (api_id 7101). The helpers (`Da
 | 4 | `R1_FSM_STANCE` | Stance | `Stance()`, `StandUp()` | Locked stand, no balance control. Start point for `Start()`, the dances and `SitDown()`. |
 | 5 | `R1_FSM_KEEP` | Keep | | Transitional |
 | 6 | `R1_FSM_MOVE_TO` | MoveTo | | Transition into Stance (reported while `Stance()` runs) |
-| 7 | `R1_FSM_SIT_DOWN` | SitDown | `SitDown()` | Sit down |
+| 7 | `R1_FSM_SIT_DOWN` | SitDown | `SitDown()` | Sit down on a chair |
 | 811 | `R1_FSM_LOCOMOTION` | Locomotion | `Start()` | Balance controller: standing, walking and running. Air uses 830 automatically. |
 | 816 | `R1_FSM_ARM_SDK_LOCOMOTION` | ArmSdkLocomotion | | Walking with the arms under gesture control. Entered automatically during a gesture, back to 811 afterwards (Air: 831 / 830). |
 | 812, 813, 814, 815, 830, 831, 832, 833 | `R1_FSM_*` | see `R1_FSM_NAMES` | | Other locomotion variants |
-| 701 | `R1_FSM_LIE_TO_STAND` | Lie2StandUp | `Lie2StandUp()` | Get up from lying on the back |
+| 701 | `R1_FSM_LIE_TO_STAND` | Lie2StandUp | `Lie2StandUp()` | Get up from lying, face up or face down |
 | 702 | `R1_FSM_STAND_TO_LIE` | StandUp2Lie | `StandUp2Lie()` | Lie down on the back; ends in Damp |
 | 602 | `R1_FSM_DANCE_1` | Dance1 | `Dance(602)` | |
 | 603 | `R1_FSM_DANCE_2` | Dance2 | `Dance(603)` | Pro / EDU |
@@ -76,7 +76,7 @@ Every mode change is one request: `SetFsmId(id)` (api_id 7101). The helpers (`Da
 | Dance (602 ... 608) | Stance | Call `Dance` right after `Stance`. From walking: `1001`. All five end with the robot standing. |
 | SitDown (7) | Stance | From walking: `1001` |
 | StandUp2Lie (702) | walking | Lays the robot on its back, then switches to Damp by itself |
-| Lie2StandUp (701) | Stance, with the robot lying on its back | Get up: `Stance()`, then `Lie2StandUp()` |
+| Lie2StandUp (701) | Stance, with the robot lying face up or face down | Get up: `Stance()`, then `Lie2StandUp()` |
 
 Typical sequences:
 
@@ -192,9 +192,7 @@ Starts a dance from Stance: 602 Dance1, 603 Dance2 (Pro / EDU), 604 Dance3, 607 
 
 ### SitDown()
 
-<div class="robot-clip" data-robot="r1" data-clips="sit_down:SitDown"></div>
-
-Sits the robot down, from Stance; from walking it returns `1001`. `Stance()` stands it up again.
+Sits the robot down on a chair placed behind it. Call it from Stance; from walking it returns `1001`.
 
 While the robot sits, `rt/sportmodestate` sends no frames (the last one still shows Stance, 4) and `GetFsmId` answers `7304`. Use `LocoStateMonitor.age` to see the pause.
 
@@ -202,7 +200,9 @@ While the robot sits, `rt/sportmodestate` sends no frames (the last one still sh
 
 <div class="robot-clip" data-robot="r1" data-clips="stand_up_to_lie:StandUp2Lie"></div>
 
-`StandUp2Lie()` (from walking) lays the robot on its back and ends in Damp by itself. To get up, call `Stance()` and then `Lie2StandUp()`.
+`StandUp2Lie()` (from walking) lays the robot on its back and ends in Damp by itself.
+
+`Lie2StandUp()` runs the get-up policy: it stands the robot up from lying face up or face down, for example after `StandUp2Lie()` or a fall. Call `Stance()` first, then `Lie2StandUp()`.
 
 ## LocoStateMonitor
 
