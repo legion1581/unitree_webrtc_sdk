@@ -2,29 +2,44 @@
   <img src="https://raw.githubusercontent.com/legion1581/unitree_webrtc_sdk/master/images/hero.png" alt="Unitree WebRTC SDK" width="100%">
 </p>
 
+<p align="center">
+  <a href="https://pypi.org/project/unitree-webrtc-sdk/"><img src="https://img.shields.io/pypi/v/unitree-webrtc-sdk?label=PyPI&color=0e9fb8" alt="PyPI version"></a>
+  <a href="https://pypi.org/project/unitree-webrtc-sdk/"><img src="https://img.shields.io/badge/python-3.10%2B-0e9fb8" alt="Python 3.10+"></a>
+  <a href="https://github.com/legion1581/unitree_webrtc_sdk/blob/master/LICENSE"><img src="https://img.shields.io/github/license/legion1581/unitree_webrtc_sdk?color=0e9fb8" alt="License"></a>
+  <a href="https://github.com/legion1581/unitree_webrtc_sdk/wiki"><img src="https://img.shields.io/badge/docs-wiki-0e9fb8" alt="Wiki"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/legion1581/unitree_webrtc_sdk/blob/master/docs/go2.md"><img src="https://img.shields.io/badge/Go2-supported-2ea44f" alt="Go2 supported"></a>
+  <img src="https://img.shields.io/badge/G1-planned-lightgrey" alt="G1 planned">
+  <img src="https://img.shields.io/badge/R1-planned-lightgrey" alt="R1 planned">
+  <img src="https://img.shields.io/badge/H2-planned-lightgrey" alt="H2 planned">
+  <img src="https://img.shields.io/badge/As2-planned-lightgrey" alt="As2 planned">
+</p>
+
 # Unitree WebRTC SDK
 
 Control Unitree robots over **WebRTC** with the **same Python API as the official DDS SDK** (`unitree_sdk2py`).
 
-The robot's `webrtc_bridge` (the channel the Unitree app uses) carries the same RPC requests and topics as DDS. This SDK exposes them through `unitree_sdk2py` class names, method names, arguments and return values. Porting DDS code means changing the imports and the `ChannelFactoryInitialize` line. It works over the robot's Wi-Fi AP, your LAN, or remotely through Unitree's servers, with no Ethernet cable, jailbreak or firmware changes.
+Every Unitree robot runs a `webrtc_bridge`, the channel the Unitree app uses. It carries the same RPC requests and topics as DDS. This SDK exposes them under the `unitree_sdk2py` class names, method names, arguments and return values, so porting DDS code means changing the imports and the `ChannelFactoryInitialize` line. It works over the robot's Wi-Fi AP, your LAN, or remotely through Unitree's servers. You need no Ethernet cable, jailbreak or firmware change.
 
-- **Every high-level service** the robot serves over WebRTC: sport, motion switcher, VUI (incl. body LED), audio hub, video, robot state, obstacle avoidance, config, UWB tracking, bash runner, 4G, GPT, pet and more, plus extra API ids not in `unitree_sdk2py`.
-- **Topics and streams**: `ChannelSubscriber` / `ChannelPublisher` for `rt/lowstate`, `rt/sportmodestate`, the wireless controller, lidar point clouds, the live camera, microphone and speaker.
-- **Blocking or asyncio**: every client exists as a blocking class (`SportClient`) and an async twin (`AsyncSportClient`).
-- **Multi-robot**: one `RobotConnection` per robot, as many robots as you like in one process.
+- **High-level services**: the robot's RPC services as `unitree_sdk2py`-style clients, plus API ids that `unitree_sdk2py` does not have.
+- **Topics and streams**: `ChannelSubscriber` / `ChannelPublisher`, plus the live camera, microphone and speaker.
+- **Blocking or asyncio**: every client exists as a blocking class (`XxxClient`) and an async twin (`AsyncXxxClient`).
+- **Multi-robot**: one `RobotConnection` per robot. Run as many robots, of any model, as you like in one process.
 - Built on [`unitree_webrtc_connect`](https://pypi.org/project/unitree_webrtc_connect/) as the transport.
 
 ## Supported robots
 
-| Robot | Firmware | Status |
-|---|---|---|
-| Go2 (Air / Pro / EDU) | 1.1.15 | supported |
-| G1 | – | planned |
-| R1 | – | planned |
-| H2 | – | planned |
-| As2 | – | planned |
+| Robot | Firmware | Status | Guide | API reference |
+|---|---|---|---|---|
+| Go2 (Air / Pro / EDU) | 1.1.15 | supported | [docs/go2.md](https://github.com/legion1581/unitree_webrtc_sdk/blob/master/docs/go2.md) | [Wiki · Go2 1.1.15](https://github.com/legion1581/unitree_webrtc_sdk/wiki/Go2-1.1.15) |
+| G1 | – | planned | | |
+| R1 | – | planned | | |
+| H2 | – | planned | | |
+| As2 | – | planned | | |
 
-The full per-firmware API reference is in the **[Wiki](https://github.com/legion1581/unitree_webrtc_sdk/wiki)**.
+The **[Wiki](https://github.com/legion1581/unitree_webrtc_sdk/wiki)** documents every service, api_id, topic and error code, one section per robot firmware.
 
 ## Installation
 
@@ -40,27 +55,24 @@ Requires Python 3.10+.
 
 ```python
 from unitree_webrtc_sdk import RobotConnection, ChannelFactoryInitialize
-from unitree_webrtc_sdk.go2.sport.sport_client import SportClient
+from unitree_webrtc_sdk.comm.motion_switcher.motion_switcher_client import MotionSwitcherClient
 
-conn = RobotConnection(ip="192.168.123.161", aes_key="<32 hex chars>").connect()
+conn = RobotConnection(ip="192.168.123.161", aes_key="<32 hex chars>", robot="Go2").connect()
 ChannelFactoryInitialize(conn)              # DDS: ChannelFactoryInitialize(0, "eth0")
 
-sport = SportClient()
-sport.SetTimeout(10.0)
-sport.Init()
-sport.StandUp()
-sport.Hello()                               # returns when the gesture has finished
-sport.Move(0.3, 0.0, 0.0)                   # velocity command, re-send at >= 20 Hz
-sport.StopMove()
+msc = MotionSwitcherClient()
+msc.SetTimeout(5.0)
+msc.Init()
+print(msc.CheckMode())                      # (0, {'name': 'mcf', 'form': '0'})
 conn.close()
 ```
 
-Everything after the connection is plain `unitree_sdk2py` code.
+Everything after the connection is plain `unitree_sdk2py` code. Each robot's clients live under `unitree_webrtc_sdk.<robot>` (for example `unitree_webrtc_sdk.go2.sport.sport_client.SportClient`). Clients shared by all robots live under `unitree_webrtc_sdk.comm`.
 
-### Connecting
+## Connecting
 
 ```python
-RobotConnection(ip="192.168.12.1", aes_key="...")                      # robot's Wi-Fi AP
+RobotConnection(method="ap", aes_key="...")                            # robot's Wi-Fi AP
 RobotConnection(ip="192.168.123.161", aes_key="...")                   # same LAN, by IP
 RobotConnection(serial_number="B42D2000XXXXXXXX", aes_key="...")       # same LAN, found by serial
 RobotConnection(serial_number="B42D2000XXXXXXXX", method="remote",
@@ -68,132 +80,80 @@ RobotConnection(serial_number="B42D2000XXXXXXXX", method="remote",
 RobotConnection.from_env()                                             # UNITREE_ROBOT_IP, UNITREE_AES_KEY, ...
 ```
 
-Go2 firmware 1.1.15 needs the robot's AES-128 key (`aes_key`, 32 hex chars) for local connections. A connection is also a context manager (`with RobotConnection(...) as conn:`), and `async with` works for asyncio code.
+| Argument | |
+|---|---|
+| `robot` | `"Go2"`, `"G1"`, `"R1"`, `"H2"` or `"As2"` (default `"Go2"`) |
+| `aes_key` | the robot's AES-128 key, 32 hex chars, required by recent firmware for local connections |
+| `method` | `"sta"` (default, same network), `"ap"` (robot's Wi-Fi AP) or `"remote"` (through Unitree's servers) |
+| `request_timeout` | default RPC timeout in seconds; `client.SetTimeout()` overrides it per client |
 
-### Topics
+A connection is a context manager (`with RobotConnection(...) as conn:`), and `async with` works for asyncio code. `from_env()` reads `UNITREE_ROBOT_IP`, `UNITREE_SERIAL_NUMBER`, `UNITREE_CONNECTION_METHOD`, `UNITREE_AES_KEY`, `UNITREE_USERNAME`, `UNITREE_PASSWORD`, `UNITREE_REGION` and `UNITREE_ROBOT`.
+
+## Topics
 
 ```python
 from unitree_webrtc_sdk import ChannelSubscriber
 
-def on_state(msg):                          # msg fields work like the IDL types: msg.imu_state.rpy
-    print(msg.body_height, msg.velocity)
+def on_state(msg):                          # fields work like the IDL types: msg.imu_state.rpy
+    print(msg.imu_state.rpy)
 
-sub = ChannelSubscriber("rt/sportmodestate")
+sub = ChannelSubscriber("rt/lowstate")
 sub.Init(on_state)                          # or sub.Init() and poll sub.Read(timeout)
 ```
 
-`rt/lowstate` and `rt/sportmodestate` resolve to the robot's low-frequency WebRTC topics automatically.
+The DDS topic names resolve to the robot's WebRTC topics automatically. For example, `rt/lowstate` becomes `rt/lf/lowstate`.
 
-### Current motion mode
-
-```python
-from unitree_webrtc_sdk.go2.sport.sport_state import SportModeMonitor
-
-mon = SportModeMonitor().Start(lambda mode: print("mode:", mode))
-sport.FreeBound(True)                       # -> mode: FreeBound
-```
-
-### asyncio
+## asyncio
 
 ```python
 import asyncio
 from unitree_webrtc_sdk import RobotConnection
-from unitree_webrtc_sdk.go2.vui.vui_client import AsyncVuiClient
+from unitree_webrtc_sdk.comm.motion_switcher.motion_switcher_client import AsyncMotionSwitcherClient
 
 async def main():
     async with RobotConnection(ip="192.168.123.161", aes_key="...") as conn:
-        vui = AsyncVuiClient(conn)
-        vui.Init()
-        print(await vui.GetVolume())
-        await vui.SetLed("cyan", time=3, flash_cycle=500)
+        msc = AsyncMotionSwitcherClient(conn)
+        msc.Init()
+        print(await msc.CheckMode())
 
 asyncio.run(main())
 ```
 
-### Multiple robots
+## Multiple robots
 
 ```python
-dog_a = RobotConnection(ip="192.168.123.161", aes_key="...", name="alpha").connect()
-dog_b = RobotConnection(ip="192.168.123.162", aes_key="...", name="bravo").connect()
+dog = RobotConnection(ip="192.168.123.161", aes_key="...", robot="Go2", name="dog").connect()
+humanoid = RobotConnection(ip="192.168.123.164", aes_key="...", robot="G1", name="humanoid").connect()
 
-sport_a = SportClient(dog_a); sport_a.Init()
-sport_b = SportClient(dog_b); sport_b.Init()
-sport_a.Hello(); sport_b.Stretch()
+dog_modes = MotionSwitcherClient(dog);           dog_modes.Init()
+humanoid_modes = MotionSwitcherClient(humanoid); humanoid_modes.Init()
+print(dog_modes.CheckMode(), humanoid_modes.CheckMode())
 ```
 
 Pass `connection=` to any client, subscriber or stream. `ChannelFactoryInitialize` only sets the default robot.
 
-### Camera, audio, lidar
+## Raw calls and errors
 
-```python
-from unitree_webrtc_sdk.media.video import VideoStream
-from unitree_webrtc_sdk.media.audio import AudioPlayer
-from unitree_webrtc_sdk.go2.lidar.lidar_client import LidarClient
-
-with VideoStream(conn) as cam:
-    frame = cam.Read(timeout=5)             # numpy BGR image
-
-AudioPlayer(conn).Play("bark.mp3")          # stream a file to the robot's speaker
-
-lidar = LidarClient(conn)
-lidar.Start(lambda msg: print(len(msg.data["positions"]) // 3, "points"))
-```
-
-## Services (Go2, firmware 1.1.15)
-
-| Module | Client | Service |
-|---|---|---|
-| `go2.sport` | `SportClient` | locomotion, gaits, gestures, flips, AI modes |
-| `comm.motion_switcher` | `MotionSwitcherClient` | motion-control mode, silent boot, default mode |
-| `go2.vui` | `VuiClient` | volume, head-light brightness, body LED colour / blink |
-| `go2.audiohub` | `AudioHubClient` | audio library, upload, playback, megaphone, built-in clips |
-| `go2.video` | `VideoClient` | camera snapshot (JPEG) |
-| `go2.robot_state` | `RobotStateClient` | service list / switch, state report rate |
-| `go2.obstacles_avoid` | `ObstaclesAvoidClient` | obstacle avoidance switch and avoid-aware moves |
-| `go2.config` | `ConfigClient` | robot key/value configuration store |
-| `go2.utrack` | `UtrackClient` | UWB tracking switch |
-| `go2.bashrunner` | `BashRunnerClient`, `AssistantRecorderClient` | whitelisted robot scripts (serial, versions, self-test), notes |
-| `go2.programming_actuator` | `ProgrammingActuatorClient` | graphical-programming hotkeys and uploads |
-| `go2.fourg` | `FourGClient` | 4G module switch |
-| `go2.gpt` | `GptClient` | voice assistant |
-| `go2.pet` | `PetClient` | pet mode |
-| `go2.remote_connection` | `RemoteConnectionClient` | remote (cloud) access switch |
-| `go2.lidar` | `LidarClient` | L1 lidar on/off and decoded point clouds |
-| `go2.wireless_controller` | `WirelessController` | virtual joystick / remote buttons |
-| `media` | `VideoStream`, `AudioReceiver`, `AudioPlayer` | live camera, microphone, speaker |
-
-Every client also has `CallApi(api_id, parameter)` for raw calls. RPC return codes and their meaning are available through `rpc_error_description(code)`.
+Every client has `CallApi(api_id, parameter)` for any api_id of its service. Call `rpc_error_description(code)` to get the meaning of a return code. Robot fault reports arrive through `conn.on_error(callback)`.
 
 ## Examples
 
-`examples/` mirrors the `unitree_sdk2py` examples. Every script reads the robot from the environment:
+Every example reads the robot from the environment:
 
 ```sh
 export UNITREE_ROBOT_IP=192.168.123.161   # or UNITREE_SERIAL_NUMBER
 export UNITREE_AES_KEY=<32 hex chars>
-python examples/go2/sport_client.py
+python examples/common/async_client.py
 ```
 
-| Example | |
+| Folder | |
 |---|---|
-| `go2/sport_client.py` | interactive motion menu |
-| `go2/vui_client.py` | volume, brightness, body LED |
-| `go2/audiohub_client.py` | upload and play audio |
-| `go2/front_camera.py` | live camera window |
-| `go2/lidar_stream.py` | lidar point clouds |
-| `go2/lowstate.py` | motor / IMU / battery state |
-| `go2/robot_state_client.py` | service list |
-| `go2/obstacles_avoid_client.py` | avoidance-aware moves |
-| `go2/wireless_controller.py` | drive with the virtual remote |
-| `common/async_client.py` | asyncio usage |
-| `common/multi_robot.py` | two robots in one script |
-| `common/robot_errors.py` | robot fault reports |
+| `examples/common/` | asyncio usage, multiple robots in one script, robot fault reports |
+| `examples/go2/` | Go2 services and streams; see [docs/go2.md](https://github.com/legion1581/unitree_webrtc_sdk/blob/master/docs/go2.md) |
 
-## Thanks
+## Community
 
-A big thank you to the [RoboLegion](https://robolegion.com) community.
-
-Thanks to the [tfoldi WebRTC project](https://github.com/tfoldi/go2-webrtc), [abizovnuralem](https://github.com/abizovnuralem) for the original LiDAR support and [MrRobotoW](https://github.com/MrRobotoW) for the LiDAR plot example.
+Join the [RoboLegion](https://robolegion.com) community for news, guides and support.
 
 ## Support
 
