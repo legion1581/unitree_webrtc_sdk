@@ -1,6 +1,4 @@
 """L1 lidar voxel map (decoded point positions) and odometry pose.
-
-DDS original: unitree_sdk2py/example/go2/high_level/go2_utlidar_switch.py
 """
 
 import time

@@ -1,8 +1,8 @@
-"""Service client base with API registration, as in ``unitree_sdk2py.rpc.client``.
+"""Service client base with API registration.
 
 Every service client is written once, as an ``Async*Client`` whose request
 methods are coroutines. :func:`make_blocking` derives the blocking twin with
-the same method names, arguments and return values as unitree_sdk2py, so DDS
+the same method names, arguments and return values, so DDS
 code ports by changing imports and the ``ChannelFactoryInitialize`` line.
 """
 

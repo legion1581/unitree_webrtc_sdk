@@ -1,6 +1,4 @@
 """VUI: volume, head-light brightness and the (undocumented) body LED.
-
-DDS original: unitree_sdk2py/example/vui_client/vui_client_example.py
 """
 
 import time

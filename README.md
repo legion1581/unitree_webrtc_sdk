@@ -19,11 +19,11 @@
 
 # Unitree WebRTC SDK
 
-Control Unitree robots over **WebRTC** with the **same Python API as the official DDS SDK** (`unitree_sdk2py`).
+Control Unitree robots from Python over **WebRTC**, with a familiar DDS-style client API.
 
-Every Unitree robot runs a `webrtc_bridge`, the channel the Unitree app uses. It carries the same RPC requests and topics as DDS. This SDK exposes them under the `unitree_sdk2py` class names, method names, arguments and return values, so porting DDS code means changing the imports and the `ChannelFactoryInitialize` line. It works over the robot's Wi-Fi AP, your LAN, or remotely through Unitree's servers. You need no Ethernet cable, jailbreak or firmware change.
+Every Unitree robot runs a `webrtc_bridge`, the channel the Unitree app uses. It carries the same RPC requests and topics as DDS. This SDK exposes them as Python service clients and DDS-style channels, so existing DDS client code ports by changing the imports and the `ChannelFactoryInitialize` line. It works over the robot's Wi-Fi AP, your LAN, or remotely through Unitree's servers. You need no Ethernet cable, jailbreak or firmware change.
 
-- **High-level services**: the robot's RPC services as `unitree_sdk2py`-style clients, plus API ids that `unitree_sdk2py` does not have.
+- **High-level services**: every RPC service the robot serves over WebRTC, as typed Python clients.
 - **Topics and streams**: `ChannelSubscriber` / `ChannelPublisher`, plus the live camera, microphone and speaker.
 - **Blocking or asyncio**: every client exists as a blocking class (`XxxClient`) and an async twin (`AsyncXxxClient`).
 - **Multi-robot**: one `RobotConnection` per robot. Run as many robots, of any model, as you like in one process.
@@ -67,7 +67,7 @@ print(msc.CheckMode())                      # (0, {'name': 'mcf', 'form': '0'})
 conn.close()
 ```
 
-Everything after the connection is plain `unitree_sdk2py` code. Each robot's clients live under `unitree_webrtc_sdk.<robot>` (for example `unitree_webrtc_sdk.go2.sport.sport_client.SportClient`). Clients shared by all robots live under `unitree_webrtc_sdk.comm`.
+After the connection, the clients work like their DDS counterparts. Each robot's clients live under `unitree_webrtc_sdk.<robot>` (for example `unitree_webrtc_sdk.go2.sport.sport_client.SportClient`). Clients shared by all robots live under `unitree_webrtc_sdk.comm`.
 
 ## Connecting
 

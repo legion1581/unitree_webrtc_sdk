@@ -1,4 +1,4 @@
-"""RPC constants, identical to ``unitree_sdk2py.rpc.internal``."""
+"""RPC constants and error codes."""
 
 # internal api id max
 RPC_INTERNAL_API_ID_MAX = 100

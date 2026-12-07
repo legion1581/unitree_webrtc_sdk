@@ -52,4 +52,4 @@ class AsyncObstaclesAvoidClient(Client):
 
 
 ObstaclesAvoidClient = make_blocking(AsyncObstaclesAvoidClient,
-                                     doc="Lidar obstacle avoidance (``obstacles_avoid``), as in unitree_sdk2py.")
+                                     doc="Lidar obstacle avoidance (``obstacles_avoid``).")

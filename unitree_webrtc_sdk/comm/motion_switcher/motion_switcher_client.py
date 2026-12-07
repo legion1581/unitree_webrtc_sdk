@@ -69,4 +69,4 @@ class AsyncMotionSwitcherClient(Client):
 
 
 MotionSwitcherClient = make_blocking(AsyncMotionSwitcherClient,
-                                     doc="Select the locomotion stack (``motion_switcher``), as in unitree_sdk2py.")
+                                     doc="Select the locomotion stack (``motion_switcher``).")

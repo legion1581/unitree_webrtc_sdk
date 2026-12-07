@@ -1,6 +1,5 @@
 """Subscribe to the robot state topics, DDS-style.
 
-DDS original: unitree_sdk2py/example/go2/low_level/read_lowstate.py
 Over WebRTC rt/lowstate is the low-rate bridge copy (rt/lf/lowstate, ~1 Hz) and
 messages are dicts with attribute access instead of IDL objects.
 """

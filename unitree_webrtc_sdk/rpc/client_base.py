@@ -1,6 +1,6 @@
 """RPC request/response over the WebRTC data channel.
 
-Same wire format the DDS SDK uses (``unitree_api::msg::dds_::Request_``),
+Same wire format as the DDS request/response (``unitree_api::msg::dds_::Request_``),
 serialised as JSON by the robot's ``webrtc_bridge``::
 
     -> {"type": "req", "topic": "rt/api/<service>/request",
@@ -98,7 +98,7 @@ class ClientBase:
             return RPC_ERR_CLIENT_API_NOT_MATCH, None
         return code, response
 
-    # -- calls (names and return shapes follow unitree_sdk2py) ---------------
+    # -- calls -----------------------------------------------------------------
 
     async def _CallBase(self, apiId: int, parameter: str, priority: int = 0, leaseId: int = 0) -> Tuple[int, Any]:
         code, response = await self.__send(self.__request(apiId, parameter, None, priority, False, leaseId))

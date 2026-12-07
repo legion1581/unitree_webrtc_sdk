@@ -1,7 +1,6 @@
 """Go2 ``sport`` service (served by ``mcf``).
 
-Names follow ``unitree_sdk2py.go2.sport.sport_api``; ids marked *extension* are
-served by the robot but absent from the official SDK.
+Ids marked *extension* are extra robot modes.
 """
 
 """

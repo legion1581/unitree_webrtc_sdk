@@ -1,6 +1,5 @@
 """Interactive high-level motion menu (sport service).
 
-DDS original: unitree_sdk2py/example/go2/high_level/go2_sport_client.py
 Type an id or name; "list" shows the menu. Ctrl+C sends StopMove and exits.
 """
 

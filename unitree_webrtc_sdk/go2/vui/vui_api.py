@@ -17,7 +17,7 @@ VUI_API_ID_SETVOLUME = 1003
 VUI_API_ID_GETVOLUME = 1004
 VUI_API_ID_SETBRIGHTNESS = 1005
 VUI_API_ID_GETBRIGHTNESS = 1006
-# not in the official SDK (vui_service 1.0.6.9)
+# extensions
 VUI_API_ID_SETLED = 1007
 VUI_API_ID_QUITLED = 1008        # never answered by the robot -> sent no-reply
 VUI_API_ID_GETGPSSWITCH = 1010

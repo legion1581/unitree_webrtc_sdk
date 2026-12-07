@@ -1,6 +1,4 @@
 """Drive through the obstacle-avoidance planner (the robot must be standing).
-
-DDS original: unitree_sdk2py/example/obstacles_avoid/obstacles_avoid_move.py
 """
 
 import time

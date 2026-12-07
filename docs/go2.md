@@ -50,7 +50,7 @@ sport.Move(0.3, 0.0, 0.0)                   # velocity command, re-send at >= 20
 sport.StopMove()                            # also interrupts a running gesture
 ```
 
-The method names and arguments are those of `unitree_sdk2py.go2.sport.sport_client.SportClient`. The client also has the robot's extra modes: `RecoveryStand`, `ContinuousGait`, `GetSpeedLevel`, `ForceFollow`, `RageMode` and more.
+Besides the standard motions, the client covers the robot's extra modes: `RecoveryStand`, `ContinuousGait`, `GetSpeedLevel`, `ForceFollow`, `RageMode` and more.
 
 ### Current motion mode
 
@@ -79,7 +79,7 @@ lidar.Start(lambda msg: print(len(msg.data["positions"]) // 3, "points"))
 
 ## Examples
 
-`examples/go2/` mirrors the `unitree_sdk2py` Go2 examples:
+`examples/go2/` has one script per area:
 
 | Example | |
 |---|---|

@@ -77,4 +77,4 @@ class AsyncVuiClient(Client):
         return await self._CallCode(VUI_API_ID_SETGPSSWITCH, {"enable": int(enable)})
 
 
-VuiClient = make_blocking(AsyncVuiClient, doc="Voice module, volume, head light and LED (``vui``), as in unitree_sdk2py.")
+VuiClient = make_blocking(AsyncVuiClient, doc="Voice module, volume, head light and LED (``vui``).")

@@ -1,6 +1,5 @@
 """Front camera: a full-HD JPEG snapshot (videohub RPC) and the live H.264 stream.
 
-DDS original: unitree_sdk2py/example/go2/front_camera/camera_opencv.py
 Needs opencv-python for the live window (pip install opencv-python).
 """
 

@@ -40,7 +40,7 @@ _FLAG_APIS = (SPORT_API_ID_CONTINUOUSGAIT, SPORT_API_ID_SWITCHJOYSTICK, SPORT_AP
 class AsyncSportClient(Client):
     """Go2 high-level motion (``sport``, MCF). Async twin of :class:`SportClient`.
 
-    Every method returns the RPC code (0 = accepted) like unitree_sdk2py; getters
+    Every method returns the RPC code (0 = accepted); getters
     return ``(code, value)``. Gestures (Hello, Stretch, Dance1, ...) return when the
     motion has finished; :meth:`StopMove` interrupts them. Flips return at once and
     run afterwards. The current mode is published on ``rt/sportmodestate``;
@@ -272,4 +272,4 @@ class AsyncSportClient(Client):
         return await self.__flag(SPORT_API_ID_RAGEMODE, flag)
 
 
-SportClient = make_blocking(AsyncSportClient, doc="Go2 high-level motion (``sport``), as in unitree_sdk2py.")
+SportClient = make_blocking(AsyncSportClient, doc="Go2 high-level motion (``sport``).")

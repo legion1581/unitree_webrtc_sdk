@@ -1,4 +1,4 @@
-"""Topic publish/subscribe with the shape of ``unitree_sdk2py.core.channel``.
+"""DDS-style topic publish/subscribe.
 
 DDS code::
 

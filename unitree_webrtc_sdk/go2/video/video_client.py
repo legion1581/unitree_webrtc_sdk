@@ -21,4 +21,4 @@ class AsyncVideoClient(Client):
         return await self._CallBinary(VIDEO_API_ID_GETIMAGESAMPLE, [])
 
 
-VideoClient = make_blocking(AsyncVideoClient, doc="Front camera snapshots (``videohub``), as in unitree_sdk2py.")
+VideoClient = make_blocking(AsyncVideoClient, doc="Front camera snapshots (``videohub``).")

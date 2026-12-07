@@ -8,12 +8,12 @@ version = "1.0.0"
 authors = [
     {name = "legion1581", email = "legion1581@gmail.com"},
 ]
-description = "unitree_sdk2py-compatible WebRTC SDK for Unitree Go2, G1, R1, H2 and As2, built on unitree_webrtc_connect"
+description = "Python WebRTC SDK for Unitree Go2, G1, R1, H2 and As2 robots, built on unitree_webrtc_connect"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
-keywords = ["unitree", "go2", "g1", "r1", "h2", "as2", "webrtc", "robotics", "unitree_sdk2py"]
+keywords = ["unitree", "go2", "g1", "r1", "h2", "as2", "webrtc", "robotics", "sdk"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",

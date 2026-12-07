@@ -58,4 +58,4 @@ class AsyncRobotStateClient(Client):
         return await self._CallCode(ROBOT_STATE_API_ID_REPORT_FREQ, {"interval": interval, "duration": duration})
 
 
-RobotStateClient = make_blocking(AsyncRobotStateClient, doc="Service supervisor (``robot_state``), as in unitree_sdk2py.")
+RobotStateClient = make_blocking(AsyncRobotStateClient, doc="Service supervisor (``robot_state``).")

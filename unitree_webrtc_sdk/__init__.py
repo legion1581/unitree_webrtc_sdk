@@ -1,8 +1,7 @@
 """WebRTC SDK for Unitree robots.
 
-Mirrors ``unitree_sdk2py`` (module paths, client classes, method names and
-return values) over the robot's WebRTC bridge, using ``unitree_webrtc_connect``
-as transport. Port DDS code by swapping the import prefix and replacing
+DDS-style service clients and channels over the robot's WebRTC bridge, using
+``unitree_webrtc_connect`` as transport. Port DDS code by swapping the import prefix and replacing
 ``ChannelFactoryInitialize(0, "eth0")`` with a :class:`RobotConnection`.
 """
 
