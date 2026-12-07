@@ -192,7 +192,7 @@ Starts a dance from Stance: 602 Dance1, 603 Dance2 (Pro / EDU), 604 Dance3, 607 
 
 ### SitDown()
 
-<div class="robot-clip" data-robot="r1" data-clips="sit_down:SitDown → Stance"></div>
+<div class="robot-clip" data-robot="r1" data-clips="sit_down:SitDown"></div>
 
 Sits the robot down, from Stance; from walking it returns `1001`. `Stance()` stands it up again.
 

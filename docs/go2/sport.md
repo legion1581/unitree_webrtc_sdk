@@ -280,7 +280,7 @@ Enable or disable automatic getting-up after a fall in the AI walking modes. `Au
 
 ### GetState(keys)
 
-Kept for source compatibility. On mcf it returns `(0, None)`. Read `rt/sportmodestate` instead.
+Kept so existing code keeps running. On mcf it returns `(0, None)`. Read `rt/sportmodestate` instead.
 
 ## Trick gating
 
@@ -397,8 +397,8 @@ For offline decoding there is `SportModeTracker()`, with `update(state) -> mode`
 
 All codes: [Error Codes](error-codes.md).
 
-## Compatibility notes
+## Notes
 
 - `SportClient(connection=None, enableLease=False)`: `enableLease` is accepted and ignored.
-- `PathPoint` and `SPORT_PATH_POINT_SIZE` exist for import compatibility. There is no `TrajectoryFollow` method, because api_id 1018 does nothing on mcf.
+- `PathPoint` and `SPORT_PATH_POINT_SIZE` exist so existing imports keep working. There is no `TrajectoryFollow` method, because api_id 1018 does nothing on mcf.
 - The sport service answers only while motion mode `mcf` is active. After `MotionSwitcherClient.ReleaseMode()`, every sport call times out (`3104`) until `SelectMode("mcf")`.

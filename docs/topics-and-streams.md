@@ -75,7 +75,7 @@ ChannelPublisher(name, type=None, connection=None)
 
 | Method | Description |
 |---|---|
-| `Init()` | Does nothing; kept for DDS compatibility. |
+| `Init()` | Does nothing; kept so DDS-style code runs unchanged. |
 | `Write(msg, timeout=None) -> bool` | Send `msg` (dict, `Msg`, a dataclass, or a string) as JSON on the topic. Returns `True` once queued. Raises `ConnectionError` when the data channel is closed. |
 | `Close()` | Does nothing. |
 
