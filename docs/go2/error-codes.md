@@ -64,7 +64,7 @@ Commands that need longer than the timeout (gestures, dances, uploads, scripts) 
 |---|---|---|
 | -1 | `SPORT_ERR_REFUSED` | Refused in the current motion state, or bad value (for example `SpeedLevel(0)`) |
 | 4101 | `SPORT_ERR_CLIENT_POINT_PATH` | Invalid path point |
-| 4201 | `SPORT_ERR_SERVER_OVERTIME` | Motion did not finish in time (`Dance2` answers it after 40 s while still dancing) |
+| 4201 | `SPORT_ERR_SERVER_OVERTIME` | Motion did not finish in time (`Dance1` can answer it at about 18 s, `Dance2` after 40 s, while still dancing) |
 | 4202 | `SPORT_ERR_SERVER_NOT_INIT` | Sport server not initialised |
 | 4205 | `SPORT_ERR_SERVER_NOT_INITIALIZED` | Controller not initialised |
 | 4206 | `SPORT_ERR_SERVER_POSTURE` | Posture check failed: level the body (`Euler(0, 0, 0)`) or reset the height first |

@@ -137,6 +137,8 @@ class AsyncSportClient(Client):
 
     # 1022
     async def Dance1(self) -> int:
+        """Dance, about 18 s. mcf stops waiting at about 18 s and can answer 4201 while
+        the dance is still finishing; the motion itself is not cancelled."""
         return await self._CallCode(SPORT_API_ID_DANCE1)
 
     # 1023

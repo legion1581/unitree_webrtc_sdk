@@ -53,7 +53,7 @@ sport.StopMove()
 | Kind | APIs | Reply |
 |---|---|---|
 | Gestures and posture changes | `Hello`, `Stretch`, `Content`, `Scrape`, `Heart`, `Sit`, `RiseSit`, `FrontJump`, `FrontPounce`, `Dance1`, `Dance2`, `StandUp`, `StandDown`, `Damp` | **When the motion has finished.** Hello returns after about 5 s, Dance1 after about 18 s. The client raises its timeout for these api_ids to the motion length + 2 s (see `SPORT_API_DURATION`). |
-| `Dance2` | | The robot stops waiting after 40 s and answers **`4201`** while the dance is still finishing. The motion is not cancelled. |
+| `Dance1`, `Dance2` | | The robot stops waiting after about 18 s (`Dance1`) or 40 s (`Dance2`) and can answer **`4201`** while the dance is still finishing. The motion is not cancelled. |
 | Flips | `FrontFlip`, `BackFlip`, `LeftFlip` | **Immediately.** The flip runs afterwards and takes about 3 s. |
 | Mode switches and settings | everything else | Immediately |
 | `Move` | | No reply; the method returns 0 once the command is queued |
@@ -91,7 +91,7 @@ All methods return the RPC code (`0` = accepted). Getters return `(code, value)`
 | `Stretch()` | 1017 | – | code | classic | <= 7 s. |
 | `ContinuousGait(flag)` *(extension)* | 1019 | `{"data": bool}` | code | classic | Sets the continuous-gait flag. |
 | `Content()` | 1020 | – | code | classic | "Happy" gesture, <= 6 s. |
-| `Dance1()` | 1022 | – | code | classic | About 18 s. |
+| `Dance1()` | 1022 | – | code | classic | About 18 s; can answer `4201`, see above. |
 | `Dance2()` | 1023 | – | code | classic | Answers `4201` after 40 s, see above. |
 | `GetSpeedLevel()` *(extension)* | 1026 | – | `(code, 1 \| -1)` | AI | |
 | `SwitchJoystick(on)` | 1027 | `{"data": bool}` | code | both | `False`: ignore the physical remote's sticks. |
@@ -140,6 +140,8 @@ Reachable with `sport.CallApi(api_id, parameter)`:
 
 ### Damp
 
+<div class="robot-clip" data-robot="go2" data-clips="damp:Damp"></div>
+
 Puts all joint motors in a passive (damping) state: the robot sinks to the ground. Use it as an emergency stop. It is accepted in every state and sent with priority 1.
 
 ### BalanceStand
@@ -155,10 +157,14 @@ Cancels a gesture that is waiting to finish, resets the move/Euler/pose set-poin
 
 ### StandUp / StandDown
 
+<div class="robot-clip" data-robot="go2" data-clips="stand_down_up:StandDown → StandUp"></div>
+
 - `StandUp()`: stand with joints locked (from lying, damping or standing). Already in StandUp: returns 0. Replies when done (<= 3 s).
 - `StandDown()`: lie down. In the AI module, from walking the robot first returns to FreeWalk (<= 2 s) and lies down only if the remote's sticks are released (< 0.5). Otherwise it returns `-1`. Already lying or damping: does nothing. Replies when done (<= 3 s).
 
 ### RecoveryStand
+
+<div class="robot-clip" data-robot="go2" data-clips="recovery_stand:RecoveryStand from lying"></div>
 
 Gets the robot up from lying or fallen into `FreeWalk`. Already in FreeWalk: returns 0. It belongs to the AI module, so calling it in the classic module switches modules.
 
@@ -169,6 +175,8 @@ Sets the body attitude set-point (radians) used in pose / balance stand. Officia
 Gestures check the posture: while an Euler set-point is larger than 0.05 rad, `Sit`, `RiseSit`, `Hello`, `FrontJump` and `FrontPounce` return **`4206`**. Reset with `Euler(0, 0, 0)` or `StopMove()` first.
 
 ### Move(vx, vy, vyaw)
+
+<div class="robot-clip" data-robot="go2" data-clips="walk_forward:Forward 0.6 m/s,walk_back:Backward,walk_left:Sideways left,turn_left:Turn left (+vyaw)"></div>
 
 Velocity command in the body frame: m/s, m/s, rad/s. Official ranges: vx -2.5 to 3.8 m/s, vy ±1.0 m/s, vyaw ±4 rad/s.
 
@@ -192,6 +200,8 @@ walk(sport, 0.4, 0.0, 0.0, 2.0)       # 0.4 m/s forward for 2 s
 
 ### Sit / RiseSit
 
+<div class="robot-clip" data-robot="go2" data-clips="sit:Sit → RiseSit"></div>
+
 `Sit()` sits down from standing. `RiseSit()` stands up from sitting. Both need a level body (Euler set-points within 0.05 rad, else `4206`) and reply when finished (<= 5 s). `RiseSit` outside the sitting state returns `-1`.
 
 ### SpeedLevel(level) / GetSpeedLevel()
@@ -199,6 +209,8 @@ walk(sport, 0.4, 0.0, 0.0, 2.0)       # 0.4 m/s forward for 2 s
 Speed range of the AI walking modes: **`1` = fast, `-1` = slow.** Any other value, including `0`, returns `-1`. The official docs list `0` as "normal", but mcf refuses it. `GetSpeedLevel()` returns `(0, 1)` for fast and `(0, -1)` for slow or when the robot is not walking.
 
 ### Gestures
+
+<div class="robot-clip" data-robot="go2" data-clips="hello:Hello,stretch:Stretch,content:Content,scrape:Scrape,front_jump:FrontJump,front_pounce:FrontPounce,dance1:Dance1,dance2:Dance2"></div>
 
 `Hello`, `Stretch`, `Content`, `Scrape`, `Heart`, `Dance1`, `Dance2`, `FrontJump`, `FrontPounce` run a scripted motion in the classic module and reply when it is finished.
 
@@ -211,7 +223,7 @@ Speed range of the AI walking modes: **`1` = fast, `-1` = slow.** Any other valu
 | `Heart` | nominal height | 9 s |
 | `FrontJump` | level body and nominal height | 4 s |
 | `FrontPounce` | level body | 4 s |
-| `Dance1` | | about 18 s |
+| `Dance1` | | about 18 s (can be `4201`) |
 | `Dance2` | | `4201` after 40 s |
 
 All of them need the robot standing (else `-1`). "Level body" means Euler set-points within 0.05 rad. "Nominal height" means the body-height offset is within 0.08 m. A failed posture check returns `4206`.
@@ -219,6 +231,8 @@ All of them need the robot standing (else `-1`). "Level body" means Euler set-po
 On mcf, `FrontPounce` (1032) performs the "lean on wall" motion.
 
 ### Pose(flag)
+
+<div class="robot-clip" data-robot="go2" data-clips="pose:Pose + Euler roll / pitch / yaw"></div>
 
 Enters pose mode (balance stand with attitude control through `Euler`). **On mcf the flag is ignored: `Pose(False)` also enters pose.** Leave pose with `StopMove()` (or a gait or AI-mode call). Accepted from StandUp, FreeWalk and slow walking. In pose already: returns 0. Other states: `-1`.
 
@@ -232,6 +246,8 @@ sport.StopMove()                # leave pose
 
 ### StaticWalk / TrotRun / EconomicGait
 
+<div class="robot-clip" data-robot="go2" data-clips="static_walk:StaticWalk,trot_run:TrotRun"></div>
+
 Switch to the classic walking gaits: regular walk, regular run and endurance gait. They need the robot standing. Drive them with `Move`. On `rt/sportmodestate` all three report BalanceStand (1013). See [Current motion mode](#current-motion-mode).
 
 ### ContinuousGait(flag)
@@ -244,9 +260,13 @@ Sets the classic module's continuous-gait flag (keep stepping while standing sti
 
 ### Flips: FrontFlip, BackFlip, LeftFlip
 
+<div class="robot-clip" data-robot="go2" data-clips="front_flip:FrontFlip,back_flip:BackFlip,left_flip:LeftFlip"></div>
+
 Gated. Accepted directly from StandUp, FreeWalk, ClassicWalk and RageMode. From another AI mode, the robot first returns to FreeWalk (<= 2 s, then 0.5 s settle). The call **replies immediately** and the flip takes about 3 s. Wait at least that long before the next command. `RightFlip` (2042) is accepted but does nothing on mcf.
 
 ### AI modes
+
+<div class="robot-clip" data-robot="go2" data-clips="hand_stand:HandStand,walk_upright:WalkUpright,free_bound:FreeBound,free_jump:FreeJump,cross_step:CrossStep"></div>
 
 `HandStand`, `FreeBound`, `FreeJump`, `FreeAvoid`, `ClassicWalk`, `WalkUpright`, `CrossStep`, `ForceFollow`, `RageMode` take a flag:
 
@@ -388,7 +408,7 @@ For offline decoding there is `SportModeTracker()`, with `update(state) -> mode`
 | -1 | `SPORT_ERR_REFUSED` | Refused in the current state, or bad value (for example `SpeedLevel(0)`) |
 | 3203 | | api_id not available: gated trick on Air or with a payload, or not an mcf api_id |
 | 4101 | `SPORT_ERR_CLIENT_POINT_PATH` | Invalid path point |
-| 4201 | `SPORT_ERR_SERVER_OVERTIME` | Motion did not finish in time (`Dance2` after 40 s) |
+| 4201 | `SPORT_ERR_SERVER_OVERTIME` | Motion did not finish in time (`Dance1` at about 18 s, `Dance2` after 40 s) |
 | 4202 | `SPORT_ERR_SERVER_NOT_INIT` | Sport server not initialised |
 | 4205 | `SPORT_ERR_SERVER_NOT_INITIALIZED` | Controller not initialised |
 | 4206 | `SPORT_ERR_SERVER_POSTURE` | Posture check failed: level the body (`Euler(0,0,0)`) or reset the height first |
