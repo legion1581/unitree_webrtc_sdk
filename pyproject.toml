@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unitree-webrtc-sdk"
+version = "1.0.0"
+authors = [
+    {name = "legion1581", email = "legion1581@gmail.com"},
+]
+description = "unitree_sdk2py-compatible WebRTC SDK for Unitree Go2, G1, R1, H2 and As2, built on unitree_webrtc_connect"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+keywords = ["unitree", "go2", "g1", "r1", "h2", "as2", "webrtc", "robotics", "unitree_sdk2py"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Developers",
+    "Topic :: Scientific/Engineering :: Robotics",
+]
+
+dependencies = [
+    "unitree_webrtc_connect>=2.3.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/legion1581/unitree_webrtc_sdk"
+Documentation = "https://github.com/legion1581/unitree_webrtc_sdk/wiki"
+Issues = "https://github.com/legion1581/unitree_webrtc_sdk/issues"
+Community = "https://robolegion.com"
+
+[project.optional-dependencies]
+audio = [
+    "pydub",          # mp3/ogg -> wav for AudioHubClient uploads (needs ffmpeg)
+]
+video = [
+    "opencv-python",  # only for the live-view example
+]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+]
+
+[tool.setuptools]
+packages.find = { where = ["."], exclude = ["tests*", "examples*"] }
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
