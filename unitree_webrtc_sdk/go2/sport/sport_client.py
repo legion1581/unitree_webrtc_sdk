@@ -88,7 +88,7 @@ class AsyncSportClient(Client):
 
     # 1006
     async def RecoveryStand(self) -> int:
-        """Get up from lying / fallen into the walking stand."""
+        """Get up from lying / fallen (also flipped onto the back) into the walking stand."""
         return await self._CallCode(SPORT_API_ID_RECOVERYSTAND)
 
     # 1007
