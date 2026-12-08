@@ -35,6 +35,8 @@ class LocoStateMonitor:
     The callback runs on the connection's event loop thread whenever ``fsm_id`` changes.
     """
 
+    _names = G1_FSM_NAMES
+
     def __init__(self, connection: Optional[RobotConnection] = None):
         self._connection = connection
         self._sub: Optional[ChannelSubscriber] = None
@@ -46,7 +48,10 @@ class LocoStateMonitor:
 
     @property
     def name(self) -> Optional[str]:
-        return None if self.fsm_id is None else fsm_name(self.fsm_id)
+        return None if self.fsm_id is None else self._name(self.fsm_id)
+
+    def _name(self, fsm_id: int) -> str:
+        return self._names.get(int(fsm_id), f"FSM{int(fsm_id)}")
 
     @property
     def age(self) -> Optional[float]:
@@ -82,7 +87,7 @@ class LocoStateMonitor:
             self.fsm_id = fid
             self._cond.notify_all()
         if changed and self._callback:
-            self._callback(fid, fsm_name(fid))
+            self._callback(fid, self._name(fid))
 
     def __enter__(self):
         return self.Start() if self._sub is None else self

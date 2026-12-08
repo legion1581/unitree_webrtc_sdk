@@ -18,6 +18,7 @@ const VIEW = {                       // per robot: orbit target height, distance
   g1: { z: 0.66, dist: 3.0, el: 0.22 },
   go2: { z: 0.28, dist: 1.9, el: 0.30 },
   as2: { z: 0.30, dist: 2.0, el: 0.30 },
+  h2: { z: 0.92, dist: 3.8, el: 0.20 },
 };
 
 let renderer = null, envMap = null;
