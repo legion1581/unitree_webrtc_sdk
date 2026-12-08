@@ -1,6 +1,6 @@
 # Go2
 
-API reference for Unitree **Go2** (Air, Pro, EDU) on its latest firmware.
+API reference for Unitree **Go2** (Air, Pro, X, EDU) on its latest firmware.
 
 ## Requirements
 

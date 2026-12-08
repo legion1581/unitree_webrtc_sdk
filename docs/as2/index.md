@@ -1,6 +1,6 @@
 # As2
 
-API reference for Unitree **As2** (Air, Pro, EDU) on its latest firmware.
+API reference for Unitree **As2** (Air, Pro, X, EDU) on its latest firmware.
 
 ## Requirements
 
