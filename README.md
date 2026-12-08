@@ -14,7 +14,7 @@
   <a href="https://legion1581.github.io/unitree_webrtc_sdk/g1/"><img src="https://img.shields.io/badge/G1-supported-2ea44f" alt="G1 supported"></a>
   <a href="https://legion1581.github.io/unitree_webrtc_sdk/r1/"><img src="https://img.shields.io/badge/R1-supported-2ea44f" alt="R1 supported"></a>
   <img src="https://img.shields.io/badge/H2-planned-lightgrey" alt="H2 planned">
-  <img src="https://img.shields.io/badge/As2-planned-lightgrey" alt="As2 planned">
+  <a href="https://legion1581.github.io/unitree_webrtc_sdk/as2/"><img src="https://img.shields.io/badge/As2-supported-2ea44f" alt="As2 supported"></a>
 </p>
 
 # Unitree WebRTC SDK
@@ -37,7 +37,7 @@ Every Unitree robot runs a `webrtc_bridge`, the channel the Unitree app uses. It
 | G1 (Air / EDU) | supported | [G1 guide](https://legion1581.github.io/unitree_webrtc_sdk/g1/guide/) | [G1 services](https://legion1581.github.io/unitree_webrtc_sdk/g1/) |
 | R1 (Air / Pro / EDU) | supported | [R1 guide](https://legion1581.github.io/unitree_webrtc_sdk/r1/guide/) | [R1 services](https://legion1581.github.io/unitree_webrtc_sdk/r1/) |
 | H2 | planned | | |
-| As2 | planned | | |
+| As2 (Air / Pro / EDU) | supported | [As2 guide](https://legion1581.github.io/unitree_webrtc_sdk/as2/guide/) | [As2 services](https://legion1581.github.io/unitree_webrtc_sdk/as2/) |
 
 The **[documentation site](https://legion1581.github.io/unitree_webrtc_sdk/)** documents every service, api_id, topic and error code, one section per robot, with 3D animations of the motion APIs. The SDK targets the latest firmware of each robot.
 
@@ -152,6 +152,7 @@ python examples/common/async_client.py
 | `examples/go2/` | Go2 services and streams; see the [Go2 guide](https://legion1581.github.io/unitree_webrtc_sdk/go2/guide/) |
 | `examples/r1/` | R1 motion, gestures, audio and state; see the [R1 guide](https://legion1581.github.io/unitree_webrtc_sdk/r1/guide/) |
 | `examples/g1/` | G1 motion and mimic motions, gestures, audio and state; see the [G1 guide](https://legion1581.github.io/unitree_webrtc_sdk/g1/guide/) |
+| `examples/as2/` | As2 sport modes, gaits and gestures, audio and the front camera; see the [As2 guide](https://legion1581.github.io/unitree_webrtc_sdk/as2/guide/) |
 
 ## Community
 

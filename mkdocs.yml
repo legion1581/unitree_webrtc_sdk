@@ -166,3 +166,24 @@ nav:
           - Wireless Controller: g1/wireless-controller.md
           - Topics: g1/topics.md
       - Error Codes: g1/error-codes.md
+  - As2:
+      - as2/index.md
+      - Guide: as2/guide.md
+      - Services:
+          - Sport: as2/sport.md
+          - Audio: as2/audio.md
+          - VUI: as2/vui.md
+          - Audio Hub: as2/audio-hub.md
+          - Motion Switcher: as2/motion-switcher.md
+          - Video: as2/video.md
+          - Robot State: as2/robot-state.md
+          - Config: as2/config.md
+          - Bash Runner: as2/bash-runner.md
+          - Robot Type: as2/robot-type.md
+          - 4G: as2/4g.md
+          - Remote Connection: as2/remote-connection.md
+      - Streams:
+          - Media: as2/media.md
+          - Wireless Controller: as2/wireless-controller.md
+          - Topics: as2/topics.md
+      - Error Codes: as2/error-codes.md
