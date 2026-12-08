@@ -2,6 +2,12 @@
 
 All notable changes to `unitree-webrtc-sdk`. The SDK targets the latest firmware of every robot.
 
+## 1.3.1 — 2026-12-08
+
+### Changed
+
+- As2 and H2 are passed to the transport under their own names (cloud namespace, multicast discovery by serial number). Requires `unitree_webrtc_connect` 2.4.0.
+
 ## 1.3.0 — 2026-12-08
 
 ### Added

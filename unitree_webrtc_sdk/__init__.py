@@ -12,7 +12,7 @@ from .core.msg import Msg
 from .core.robot_type import RobotType
 from .rpc.internal import rpc_error_description
 
-__version__ = "1.3.0"
+__version__ = "1.3.1"
 
 __all__ = [
     "RobotConnection",

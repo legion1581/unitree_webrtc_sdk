@@ -23,9 +23,7 @@ class RobotType(str, Enum):
     @property
     def device_type(self) -> str:
         """Name passed to unitree_webrtc_connect (cloud app headers, multicast group)."""
-        # The transport only knows Go2 / G1 / R1. H2 and As2 are mapped to the
-        # Explorer-line (G1) cloud + multicast groups; untested there.
-        return {RobotType.GO2: "Go2", RobotType.R1: "R1"}.get(self, "G1")
+        return self.value
 
     def __str__(self) -> str:
         return self.value

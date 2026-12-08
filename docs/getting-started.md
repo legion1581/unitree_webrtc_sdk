@@ -112,6 +112,8 @@ unitree-fetch-aes-key --email <account e-mail> --password '<password>' --device-
 unitree-fetch-aes-key --email <account e-mail> --sn B42D2000XXXXXXXX --device-type Go2 --quiet
 ```
 
+`--device-type` is the robot family the account is signed as: `Go2` for a Go2; `As2`, `R1`, `G1` or `H2` for the robots of the Unitree Explorer app (one account lists all of them).
+
 Fetch it once and keep it locally (for example in `UNITREE_AES_KEY`).
 
 A missing key raises `AesKeyRequiredError`. A wrong key raises `AesKeyRejectedError`. Both are exported by `unitree_webrtc_connect`.
