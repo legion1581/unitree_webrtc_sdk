@@ -41,6 +41,14 @@ You can therefore use the SDK API from any machine that can reach the robot: ove
 
     [:octicons-arrow-right-24: Go2 reference](go2/index.md)
 
+-   :material-dog:{ .lg .middle } __As2__
+
+    ---
+
+    Sport modes and walking, gaits, gestures and dances, voice, audio hub, camera.
+
+    [:octicons-arrow-right-24: As2 reference](as2/index.md)
+
 -   :material-robot:{ .lg .middle } __R1__
 
     ---
@@ -65,19 +73,11 @@ You can therefore use the SDK API from any machine that can reach the robot: ove
 
     [:octicons-arrow-right-24: H2 reference](h2/index.md)
 
--   :material-dog:{ .lg .middle } __As2__
-
-    ---
-
-    Sport modes and walking, gaits, gestures and dances, voice, audio hub, camera.
-
-    [:octicons-arrow-right-24: As2 reference](as2/index.md)
-
 </div>
 
 | | |
 |---|---|
-| Implemented robots | **Go2**, **R1**, **G1**, **H2**, **As2** |
+| Implemented robots | **Go2**, **As2**, **R1**, **G1**, **H2** |
 | Python | 3.10 or newer |
 | Transport | `unitree_webrtc_connect >= 2.3.0` |
 
@@ -120,10 +120,10 @@ The SDK targets the latest firmware of every robot.
 | Robot | Status | Docs |
 |---|---|---|
 | Go2 (Air / Pro / EDU) | supported | [Go2](go2/index.md) |
+| As2 (Air / Pro / EDU) | supported | [As2](as2/index.md) |
 | R1 (Air / Pro / EDU) | supported | [R1](r1/index.md) |
 | G1 (Air / EDU) | supported | [G1](g1/index.md) |
 | H2 | supported | [H2](h2/index.md) |
-| As2 (Air / Pro / EDU) | supported | [As2](as2/index.md) |
 
 ## General pages
 

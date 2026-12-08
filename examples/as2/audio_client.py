@@ -7,7 +7,8 @@ import sys
 import time
 
 from unitree_webrtc_sdk import ChannelFactoryInitialize, RobotConnection
-from unitree_webrtc_sdk.as2.audio.audio_client import TTS_SPEAKER_CHINESE, TTS_SPEAKER_ENGLISH, AudioClient
+from unitree_webrtc_sdk.as2.audio.audio_api import TTS_SPEAKER_CHINESE, TTS_SPEAKER_ENGLISH
+from unitree_webrtc_sdk.as2.audio.audio_client import AudioClient
 from unitree_webrtc_sdk.as2.audiohub.audiohub_client import AudioHubClient
 from unitree_webrtc_sdk.as2.vui.vui_client import VuiClient
 

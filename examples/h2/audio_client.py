@@ -7,7 +7,8 @@ import sys
 import time
 
 from unitree_webrtc_sdk import ChannelFactoryInitialize, ChannelSubscriber, RobotConnection
-from unitree_webrtc_sdk.h2.audio.audio_client import TTS_SPEAKER_CHINESE, TTS_SPEAKER_ENGLISH, AudioClient
+from unitree_webrtc_sdk.h2.audio.h2_audio_api import TTS_SPEAKER_CHINESE, TTS_SPEAKER_ENGLISH
+from unitree_webrtc_sdk.h2.audio.h2_audio_client import AudioClient
 
 if __name__ == "__main__":
     conn = RobotConnection.from_env(robot="H2").connect()

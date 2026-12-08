@@ -7,7 +7,7 @@ Speech (offline TTS), speaker volume, light colour, WAV playback and the voice a
 | Service | `voice` (`rt/api/voice/request`) |
 | Client | `unitree_webrtc_sdk.as2.audio.audio_client.AudioClient` |
 | Async twin | `AsyncAudioClient` |
-| Constants | `unitree_webrtc_sdk.as2.audio.audio_client` (`ROBOT_API_ID_AUDIO_*`, `TTS_SPEAKER_*`, `VUI_MODE_*`, `AUDIO_ERR_FAILED`) |
+| Constants | `unitree_webrtc_sdk.as2.audio.audio_api` (`ROBOT_API_ID_AUDIO_*`, `TTS_SPEAKER_*`, `VUI_MODE_*`, `AUDIO_ERR_FAILED`) |
 | Error code | Every failure is **`100`** (bad JSON, missing key, value out of range, cannot play) |
 
 The service does not answer api_id 1 (`GetServerApiVersion` times out) or unknown api_ids.
@@ -41,7 +41,8 @@ Not available: PlayStream (1003) needs a binary payload that the WebRTC bridge d
 ```python
 import time
 from unitree_webrtc_sdk import RobotConnection, ChannelFactoryInitialize
-from unitree_webrtc_sdk.as2.audio.audio_client import AudioClient, TTS_SPEAKER_ENGLISH
+from unitree_webrtc_sdk.as2.audio.audio_api import TTS_SPEAKER_ENGLISH
+from unitree_webrtc_sdk.as2.audio.audio_client import AudioClient
 
 conn = RobotConnection("192.168.123.161", aes_key="<32 hex chars>", robot="As2").connect()
 ChannelFactoryInitialize(conn)

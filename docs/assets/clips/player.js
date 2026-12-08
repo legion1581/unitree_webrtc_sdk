@@ -13,6 +13,8 @@ import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 
 const BASE = new URL('./', import.meta.url);
 const SPIN_HZ = 1.5;                 // lidar dome revolutions per second (visual)
+const FRONT_AZ = -0.6;               // start view: in front of the robot, a bit to its right (rad)
+const _pos = new THREE.Vector3(), _quat = new THREE.Quaternion();   // interpolation scratch
 const VIEW = {                       // per robot: orbit target height, distance, elevation
   r1: { z: 0.62, dist: 2.9, el: 0.22 },
   g1: { z: 0.66, dist: 3.0, el: 0.22 },
@@ -31,6 +33,7 @@ function getRenderer() {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.9;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const pmrem = new THREE.PMREMGenerator(renderer);
   envMap = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -100,10 +103,11 @@ async function getScene(robot) {
   const { index, meshes } = await loadPack(robot);
   const scene = new THREE.Scene();
   scene.environment = envMap;
-  const hemi = new THREE.HemisphereLight(0xffffff, 0x445566, 0.6);
+  scene.environmentIntensity = 0.5;
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x445566, 0.3);
   hemi.position.set(0, 0, 1);
   scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+  const sun = new THREE.DirectionalLight(0xffffff, 1.0);
   sun.position.set(2.5, -2.0, 4.0);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
@@ -189,8 +193,10 @@ class ClipPlayer {
       return { file, label: label || file };
     });
     const v = VIEW[this.robot] || VIEW.r1;
-    this.view = { az: -0.75, el: v.el, dist: v.dist, z: v.z };
+    this.az0 = FRONT_AZ;
+    this.view = { az: this.az0, el: v.el, dist: v.dist, z: v.z };
     this.target = new THREE.Vector3(0, 0, v.z);
+    this.lastDt = 1 / 60;
     this.camera = new THREE.PerspectiveCamera(35, 16 / 9, 0.05, 100);
     this.camera.up.set(0, 0, 1);
     this.playing = true;
@@ -271,7 +277,7 @@ class ClipPlayer {
     stage.addEventListener('pointercancel', end);
     stage.addEventListener('dblclick', () => {
       const v = VIEW[this.robot] || VIEW.r1;
-      Object.assign(this.view, { az: -0.75, el: v.el, dist: v.dist });
+      Object.assign(this.view, { az: this.az0, el: v.el, dist: v.dist });
     });
   }
 
@@ -305,10 +311,24 @@ class ClipPlayer {
       this.status.hidden = true;
       const p = this.pose(0, 1);
       this.target.set(p[0], p[1], this.view.z);
+      this.az0 = this.heading() + FRONT_AZ;
+      this.view.az = this.az0;
     } catch (e) {
       this.status.textContent = 'Clip not available';
       console.warn(e);
     }
+  }
+
+  // yaw of the robot base (body 1) at a frame: direction of its +x axis on the ground plane
+  heading() {
+    const c = this.clip, d = c.data;
+    for (const frame of [0, c.frames - 1]) {
+      const o = (frame * c.nbody + 1) * 7;
+      const w = d[o + 3] / 32767, x = d[o + 4] / 32767, y = d[o + 5] / 32767, z = d[o + 6] / 32767;
+      const fx = 1 - 2 * (y * y + z * z), fy = 2 * (x * y + w * z);     // body x axis in world
+      if (Math.hypot(fx, fy) > 0.5) return Math.atan2(fy, fx);
+    }
+    return 0;
   }
 
   pose(frame, body) {
@@ -325,12 +345,13 @@ class ClipPlayer {
 
   tick(dt) {
     if (!this.visible || !this.clip) return;
+    this.lastDt = dt;
     const dur = this.duration();
     if (this.playing) {
       this.t += dt;
       if (this.t > dur + 0.8) this.t = 0;          // short hold on the last frame, then loop
     }
-    const f = Math.min(this.clip.frames - 1, Math.floor(Math.min(this.t, dur) * this.clip.fps));
+    const f = Math.min(this.clip.frames - 1, Math.min(this.t, dur) * this.clip.fps);   // fractional frame
     this.seek.value = String(Math.round((Math.min(this.t, dur) / Math.max(dur, 1e-6)) * 1000));
     this.time.textContent = `${Math.min(this.t, dur).toFixed(1)} / ${dur.toFixed(1)} s`;
     this.draw(f);
@@ -349,17 +370,27 @@ class ClipPlayer {
     }
     for (const node of Object.values(s.props || {})) node.visible = false;
     for (const [, node] of this.props) node.visible = true;
+    // interpolate between the two nearest clip frames so motion stays smooth at any display rate
+    const f0 = Math.floor(f), f1 = Math.min(c.frames - 1, f0 + 1), a = f - f0;
     for (const [b, node] of this.map) {
-      const o = (f * c.nbody + b) * 7;
-      node.position.set(d[o] / 1000, d[o + 1] / 1000, d[o + 2] / 1000);
-      node.quaternion.set(d[o + 4] / 32767, d[o + 5] / 32767, d[o + 6] / 32767, d[o + 3] / 32767).normalize();
+      const o0 = (f0 * c.nbody + b) * 7, o1 = (f1 * c.nbody + b) * 7;
+      node.position.set(d[o0] / 1000, d[o0 + 1] / 1000, d[o0 + 2] / 1000);
+      node.quaternion.set(d[o0 + 4] / 32767, d[o0 + 5] / 32767, d[o0 + 6] / 32767, d[o0 + 3] / 32767).normalize();
+      if (a > 0 && f1 !== f0) {
+        _pos.set(d[o1] / 1000, d[o1 + 1] / 1000, d[o1 + 2] / 1000);
+        _quat.set(d[o1 + 4] / 32767, d[o1 + 5] / 32767, d[o1 + 6] / 32767, d[o1 + 3] / 32767).normalize();
+        node.position.lerp(_pos, a);
+        node.quaternion.slerp(_quat, a);
+      }
     }
     const spinAngle = (performance.now() / 1000) * SPIN_HZ * 2 * Math.PI;
     for (const sp of s.spinners) sp.pivot.quaternion.setFromAxisAngle(sp.axis, spinAngle);
-    // follow the robot base on the ground plane, smoothly
-    const p = this.pose(f, 1);
-    this.target.x += (p[0] - this.target.x) * 0.08;
-    this.target.y += (p[1] - this.target.y) * 0.08;
+    // follow the robot base on the ground plane, smoothly (rate-independent easing)
+    const p0 = this.pose(f0, 1), p1 = this.pose(f1, 1);
+    const p = [p0[0] + (p1[0] - p0[0]) * a, p0[1] + (p1[1] - p0[1]) * a];
+    const k = 1 - Math.exp(-this.lastDt * 5);
+    this.target.x += (p[0] - this.target.x) * k;
+    this.target.y += (p[1] - this.target.y) * k;
     const v = this.view, ce = Math.cos(v.el);
     this.camera.position.set(this.target.x + v.dist * ce * Math.cos(v.az),
                              this.target.y + v.dist * ce * Math.sin(v.az),
@@ -370,7 +401,7 @@ class ClipPlayer {
 
     const col = themeColors();
     s.scene.background = new THREE.Color(col.bg);
-    s.scene.fog = new THREE.Fog(col.bg, 6, 14);
+    s.scene.fog = new THREE.Fog(col.bg, 5, 11);
     s.floorMat.color.setHex(col.floor);
     s.grid.material.color.setHex(col.grid);
 
@@ -423,8 +454,10 @@ function getDialog() {
 function openClip(marker) {
   const d = getDialog();
   if (d.open) d.close();
+  // title: the code in the marker's cell (API rows), else the next cell (FSM-state rows: the state name)
+  const cell = marker.closest('td'), code = cell.querySelector('code'), next = cell.nextElementSibling;
   d.querySelector('.clip-dialog__title').textContent =
-    (marker.closest('td').querySelector('code') || {}).textContent || '';
+    (code && code.textContent) || (next && next.textContent.trim()) || (marker.dataset.clips || '').split(',')[0].split(':').pop() || '';
   const el = document.createElement('div');
   el.className = 'robot-clip';
   el.dataset.robot = marker.dataset.robot;

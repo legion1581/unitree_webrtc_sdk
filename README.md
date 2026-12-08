@@ -11,10 +11,10 @@
 
 <p align="center">
   <a href="https://legion1581.github.io/unitree_webrtc_sdk/go2/"><img src="https://img.shields.io/badge/Go2-supported-2ea44f" alt="Go2 supported"></a>
-  <a href="https://legion1581.github.io/unitree_webrtc_sdk/g1/"><img src="https://img.shields.io/badge/G1-supported-2ea44f" alt="G1 supported"></a>
-  <a href="https://legion1581.github.io/unitree_webrtc_sdk/r1/"><img src="https://img.shields.io/badge/R1-supported-2ea44f" alt="R1 supported"></a>
-  <a href="https://legion1581.github.io/unitree_webrtc_sdk/h2/"><img src="https://img.shields.io/badge/H2-supported-2ea44f" alt="H2 supported"></a>
   <a href="https://legion1581.github.io/unitree_webrtc_sdk/as2/"><img src="https://img.shields.io/badge/As2-supported-2ea44f" alt="As2 supported"></a>
+  <a href="https://legion1581.github.io/unitree_webrtc_sdk/r1/"><img src="https://img.shields.io/badge/R1-supported-2ea44f" alt="R1 supported"></a>
+  <a href="https://legion1581.github.io/unitree_webrtc_sdk/g1/"><img src="https://img.shields.io/badge/G1-supported-2ea44f" alt="G1 supported"></a>
+  <a href="https://legion1581.github.io/unitree_webrtc_sdk/h2/"><img src="https://img.shields.io/badge/H2-supported-2ea44f" alt="H2 supported"></a>
 </p>
 
 # Unitree WebRTC SDK
@@ -34,10 +34,10 @@ Every Unitree robot runs a `webrtc_bridge`, the channel the Unitree app uses. It
 | Robot | Status | Guide | API reference |
 |---|---|---|---|
 | Go2 (Air / Pro / EDU) | supported | [Go2 guide](https://legion1581.github.io/unitree_webrtc_sdk/go2/guide/) | [Go2 services](https://legion1581.github.io/unitree_webrtc_sdk/go2/) |
-| G1 (Air / EDU) | supported | [G1 guide](https://legion1581.github.io/unitree_webrtc_sdk/g1/guide/) | [G1 services](https://legion1581.github.io/unitree_webrtc_sdk/g1/) |
-| R1 (Air / Pro / EDU) | supported | [R1 guide](https://legion1581.github.io/unitree_webrtc_sdk/r1/guide/) | [R1 services](https://legion1581.github.io/unitree_webrtc_sdk/r1/) |
-| H2 | supported | [H2 guide](https://legion1581.github.io/unitree_webrtc_sdk/h2/guide/) | [H2 services](https://legion1581.github.io/unitree_webrtc_sdk/h2/) |
 | As2 (Air / Pro / EDU) | supported | [As2 guide](https://legion1581.github.io/unitree_webrtc_sdk/as2/guide/) | [As2 services](https://legion1581.github.io/unitree_webrtc_sdk/as2/) |
+| R1 (Air / Pro / EDU) | supported | [R1 guide](https://legion1581.github.io/unitree_webrtc_sdk/r1/guide/) | [R1 services](https://legion1581.github.io/unitree_webrtc_sdk/r1/) |
+| G1 (Air / EDU) | supported | [G1 guide](https://legion1581.github.io/unitree_webrtc_sdk/g1/guide/) | [G1 services](https://legion1581.github.io/unitree_webrtc_sdk/g1/) |
+| H2 | supported | [H2 guide](https://legion1581.github.io/unitree_webrtc_sdk/h2/guide/) | [H2 services](https://legion1581.github.io/unitree_webrtc_sdk/h2/) |
 
 The **[documentation site](https://legion1581.github.io/unitree_webrtc_sdk/)** documents every service, api_id, topic and error code, one section per robot, with 3D animations of the motion APIs. The SDK targets the latest firmware of each robot.
 
@@ -82,7 +82,7 @@ RobotConnection.from_env()                                             # UNITREE
 
 | Argument | |
 |---|---|
-| `robot` | `"Go2"`, `"G1"`, `"R1"`, `"H2"` or `"As2"` (default `"Go2"`) |
+| `robot` | `"Go2"`, `"As2"`, `"R1"`, `"G1"` or `"H2"` (default `"Go2"`) |
 | `aes_key` | the robot's AES-128 key, 32 hex chars, required for local connections |
 | `method` | `"sta"` (default, same network), `"ap"` (robot's Wi-Fi AP) or `"remote"` (through Unitree's servers) |
 | `request_timeout` | default RPC timeout in seconds; `client.SetTimeout()` overrides it per client |
@@ -150,10 +150,10 @@ python examples/common/async_client.py
 |---|---|
 | `examples/common/` | asyncio usage, multiple robots in one script, robot fault reports |
 | `examples/go2/` | Go2 services and streams; see the [Go2 guide](https://legion1581.github.io/unitree_webrtc_sdk/go2/guide/) |
+| `examples/as2/` | As2 sport modes, gaits and gestures, audio and the front camera; see the [As2 guide](https://legion1581.github.io/unitree_webrtc_sdk/as2/guide/) |
 | `examples/r1/` | R1 motion, gestures, audio and state; see the [R1 guide](https://legion1581.github.io/unitree_webrtc_sdk/r1/guide/) |
 | `examples/g1/` | G1 motion and mimic motions, gestures, audio and state; see the [G1 guide](https://legion1581.github.io/unitree_webrtc_sdk/g1/guide/) |
 | `examples/h2/` | H2 motion and dances, gestures, audio and state; see the [H2 guide](https://legion1581.github.io/unitree_webrtc_sdk/h2/guide/) |
-| `examples/as2/` | As2 sport modes, gaits and gestures, audio and the front camera; see the [As2 guide](https://legion1581.github.io/unitree_webrtc_sdk/as2/guide/) |
 
 ## Community
 

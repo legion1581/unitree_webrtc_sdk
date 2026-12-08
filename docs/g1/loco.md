@@ -48,21 +48,21 @@ Every mode change is one request: `SetFsmId(id)` (api_id 7101). The helpers (`Da
 
 | id | Constant | Name (`G1_FSM_NAMES`) | Helper | Description |
 |---|---|---|---|---|
-| 0 | `G1_FSM_ZERO_TORQUE` | ZeroTorque | `ZeroTorque()` | All joints passive. State at power-on. |
-| 1 | `G1_FSM_DAMP` | Damp | `Damp()` | Joints damped; the robot sinks if standing. Reachable from every state. |
-| 2 | `G1_FSM_SQUAT` | Squat | `Squat()` | Position-controlled crouch, no balance |
-| 3 | `G1_FSM_SIT` | Sit | `Sit()` | Seated posture, see [Sit()](#sit) |
-| 4 | `G1_FSM_LOCK_STAND` | LockStand | `StandUp()` | Locked stand, no balance control. Start point for `Start()`, `Run()` and mimic motions. |
-| 500 | `G1_FSM_LOCOMOTION` | Locomotion | `Start()` | Walking, 23- and 27-joint robots |
-| 501 | `G1_FSM_LOCOMOTION_WBC` | LocomotionWBC | `Start()` | Walking, 29-joint robots (with waist) |
-| 550 | `G1_FSM_MIMIC` | Mimic | `PlayMimicMotion()` | Whole-body motion playing, see [Mimic motions](#mimic-motions) |
-| 702 | `G1_FSM_LIE_TO_STAND` | Lie2StandUp | `Lie2StandUp()` | Get up from lying face up |
-| 706 | `G1_FSM_SQUAT_TOGGLE` | SquatToggle | `StandUp2Squat()`, `Squat2StandUp()` | Squat down / stand up again |
+| 0 <span class="clip-open" data-robot="g1" data-clips="zero_torque:ZeroTorque"></span> | `G1_FSM_ZERO_TORQUE` | ZeroTorque | `ZeroTorque()` | All joints passive. State at power-on. |
+| 1 <span class="clip-open" data-robot="g1" data-clips="damp:Damp"></span> | `G1_FSM_DAMP` | Damp | `Damp()` | Joints damped; the robot sinks if standing. Reachable from every state. |
+| 2 <span class="clip-open" data-robot="g1" data-clips="squat_pose:Squat"></span> | `G1_FSM_SQUAT` | Squat | `Squat()` | Position-controlled crouch, no balance |
+| 3 <span class="clip-open" data-robot="g1" data-clips="sit:Sit"></span> | `G1_FSM_SIT` | Sit | `Sit()` | Seated posture, see [Sit()](#sit) |
+| 4 <span class="clip-open" data-robot="g1" data-clips="lock_stand:StandUp → Start"></span> | `G1_FSM_LOCK_STAND` | LockStand | `StandUp()` | Locked stand, no balance control. Start point for `Start()`, `Run()` and mimic motions. |
+| 500 <span class="clip-open" data-robot="g1" data-clips="walk_forward:Forward,walk_left:Side step left,turn_left:Turn left"></span> | `G1_FSM_LOCOMOTION` | Locomotion | `Start()` | Walking, 23- and 27-joint robots |
+| 501 <span class="clip-open" data-robot="g1" data-clips="walk_forward:Forward,walk_back:Backward,walk_left:Side step left,turn_left:Turn left"></span> | `G1_FSM_LOCOMOTION_WBC` | LocomotionWBC | `Start()` | Walking, 29-joint robots (with waist) |
+| 550 <span class="clip-open" data-robot="g1" data-clips="mimic_516:bow,mimic_601:dance 601"></span> | `G1_FSM_MIMIC` | Mimic | `PlayMimicMotion()` | Whole-body motion playing, see [Mimic motions](#mimic-motions) |
+| 702 <span class="clip-open" data-robot="g1" data-clips="lie2standup:Lie2StandUp"></span> | `G1_FSM_LIE_TO_STAND` | Lie2StandUp | `Lie2StandUp()` | Get up from lying face up |
+| 706 <span class="clip-open" data-robot="g1" data-clips="squat:StandUp2Squat → Squat2StandUp"></span> | `G1_FSM_SQUAT_TOGGLE` | SquatToggle | `StandUp2Squat()`, `Squat2StandUp()` | Squat down / stand up again |
 | 801 | `G1_FSM_RUN` | Run | | Running controller; switches to 802 by itself |
-| 802 | `G1_FSM_WALK_RUN` | WalkRun | `Run()` | Walking and running, speed set by `SetSpeedMode` |
-| 812 | `G1_FSM_STAIR_LOCO` | StairLoco | | Stair walking |
+| 802 <span class="clip-open" data-robot="g1" data-clips="run:Run"></span> | `G1_FSM_WALK_RUN` | WalkRun | `Run()` | Walking and running, speed set by `SetSpeedMode` |
+| 812 <span class="clip-open" data-robot="g1" data-clips="stair_loco:StairLoco"></span> | `G1_FSM_STAIR_LOCO` | StairLoco | | Stair walking |
 | 1000 | `G1_FSM_USER_CTRL` | UserCtrl | `SwitchToUserCtrl()` | Low-level control by the user, see [below](#switchtouserctrl--switchtointernalctrlmode) |
-| 1001 | `G1_FSM_ADAPTIVE_GET_UP` | AdaptiveGetUp | `GetUp()` | Get up from lying face up or face down |
+| 1001 <span class="clip-open" data-robot="g1" data-clips="get_up_face_up:face up,get_up_face_down:face down"></span> | `G1_FSM_ADAPTIVE_GET_UP` | AdaptiveGetUp | `GetUp()` | Get up from lying face up or face down |
 
 `G1_FSM_NAMES` also names the other ids the robot may report. `G1_LOCOMOTION_FSM_IDS` holds the states in which `SetVelocity` / `Move` act.
 
@@ -111,24 +111,24 @@ loco.Damp(); loco.GetUp()          # ends in 802
 | `StopMimicMotion()` *(extension)* | 7100 | `{"fsm_id": 550, "api_id": 6}` | code | |
 | `FsmApi(fsm_id, api_id, **fields)` *(extension)* | 7100 | `{"fsm_id": int, "api_id": int, ...}` | `(code, dict)` | `-1` for a state without an API |
 | `SetFsmId(fsm_id)` | 7101 | `{"data": int}` | code | Always 0, see [How it works](#how-it-works) |
-| `SetBalanceMode(mode)` / `BalanceStand(mode)` | 7102 | `{"data": int}` | code | 0 stand still, 1 step continuously |
+| `SetBalanceMode(mode)` / `BalanceStand(mode)` <span class="clip-open" data-robot="g1" data-clips="balance_mode:SetBalanceMode 1 → 0"></span> | 7102 | `{"data": int}` | code | 0 stand still, 1 step continuously |
 | `SetSwingHeight(height)` | 7103 | `{"data": float}` | code | |
-| `SetStandHeight(height)`, `HighStand()`, `LowStand()` | 7104 | `{"data": float}` | code | |
+| `SetStandHeight(height)`, `HighStand()`, `LowStand()` <span class="clip-open" data-robot="g1" data-clips="stand_height:LowStand → HighStand"></span> | 7104 | `{"data": float}` | code | |
 | `SetVelocity(vx, vy, omega, duration=1.0)` <span class="clip-open" data-robot="g1" data-clips="walk_forward:Forward,walk_back:Backward,walk_left:Side step left,turn_left:Turn left (+omega)"></span> | 7105 | `{"velocity": [vx, vy, omega], "duration": s}` | code | |
 | `Move(vx, vy, vyaw, continous_move=False)` <span class="clip-open" data-robot="g1" data-clips="walk_forward:Forward,walk_back:Backward,walk_left:Side step left,turn_left:Turn left (+omega)"></span> | 7105 | as above, `duration` 1 s or 864000 s | code | |
-| `StopMove()` | 7105 | `{"velocity": [0, 0, 0], "duration": 1.0}` | code | |
+| `StopMove()` <span class="clip-open" data-robot="g1" data-clips="stop_move:StopMove"></span> | 7105 | `{"velocity": [0, 0, 0], "duration": 1.0}` | code | |
 | `SetTaskId(task_id)`, `WaveHand()` <span class="clip-open" data-robot="g1" data-clips="wave_hand:WaveHand,wave_hand_turn:WaveHand(True)"></span>, `ShakeHand()` <span class="clip-open" data-robot="g1" data-clips="shake_hand:ShakeHand"></span> | 7106 | `{"data": 0..3}` | code | `7303` above 3 |
-| `SetSpeedMode(mode)` | 7107 | `{"data": 0..3}` | code | |
+| `SetSpeedMode(mode)` <span class="clip-open" data-robot="g1" data-clips="speed_mode:Run, speed mode 0 then 1"></span> | 7107 | `{"data": 0..3}` | code | |
 | `SetArmSdkStatus(enable)` *(extension)* | 7109 | `{"data": bool}` | code | |
 | `SwitchToUserCtrl()` | 7110 | `{"data": false}` | code | |
 | `SwitchToInternalCtrl(mode=InternalFsmMode.LAST)` | 7111 | `{"data": 0 \| 1 \| 2}` | code | |
 | `HandSdk(cmd)` *(extension)* | 7112 | `{"cmd": "open" \| "close"}` | code | `3204` for another `cmd` |
-| `ZeroTorque()`, `Damp()`, `Squat()`, `Sit()`, `StandUp()` | 7101 | `{"data": 0 \| 1 \| 2 \| 3 \| 4}` | code | |
-| `Start()` | 7101 | `{"data": 501}` or `{"data": 500}` | code | |
+| `ZeroTorque()`, `Damp()`, `Squat()`, `Sit()`, `StandUp()` <span class="clip-open" data-robot="g1" data-clips="zero_torque:ZeroTorque,damp:Damp,lock_stand:StandUp → Start"></span> | 7101 | `{"data": 0 \| 1 \| 2 \| 3 \| 4}` | code | |
+| `Start()` <span class="clip-open" data-robot="g1" data-clips="lock_stand:StandUp → Start"></span> | 7101 | `{"data": 501}` or `{"data": 500}` | code | |
 | `Run()` <span class="clip-open" data-robot="g1" data-clips="run:Run"></span> | 7101 | `{"data": 802}` | code | |
 | `StandUp2Squat()` / `Squat2StandUp()` <span class="clip-open" data-robot="g1" data-clips="squat:StandUp2Squat → Squat2StandUp"></span> | 7101 | `{"data": 706}` | code | |
 | `GetUp()` *(extension)* <span class="clip-open" data-robot="g1" data-clips="get_up_face_up:face up,get_up_face_down:face down"></span> | 7101 | `{"data": 1001}` | code | |
-| `Lie2StandUp()` | 7101 | `{"data": 702}` | code | |
+| `Lie2StandUp()` <span class="clip-open" data-robot="g1" data-clips="lie2standup:Lie2StandUp"></span> | 7101 | `{"data": 702}` | code | |
 
 *Extension* = extra robot function. Other api_ids return `3203`.
 
@@ -229,9 +229,9 @@ Short upper-body tasks while walking, through `SetTaskId`:
 
 | Call | `task_id` |
 |---|---|
-| `WaveHand()` | 0, wave |
-| `WaveHand(True)` | 1, wave and turn around |
-| `ShakeHand(0)` | 2, raise the hand for a handshake |
+| `WaveHand()` <span class="clip-open" data-robot="g1" data-clips="wave_hand:WaveHand"></span> | 0, wave |
+| `WaveHand(True)` <span class="clip-open" data-robot="g1" data-clips="wave_hand_turn:WaveHand(True)"></span> | 1, wave and turn around |
+| `ShakeHand(0)` <span class="clip-open" data-robot="g1" data-clips="shake_hand:ShakeHand"></span> | 2, raise the hand for a handshake |
 | `ShakeHand(1)` | 3, lower it again |
 | `ShakeHand()` | alternates 2 and 3 |
 

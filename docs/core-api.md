@@ -201,7 +201,7 @@ Service-specific codes are listed per robot, for example [Go2 Error Codes](go2/e
 
 ## RobotType
 
-`RobotType.GO2`, `G1`, `R1`, `H2`, `AS2` (values `"Go2"`, `"G1"`, `"R1"`, `"H2"`, `"As2"`). `RobotType.parse(value)` accepts a member or a name in any case. The robot type selects the cloud application headers and the multicast discovery group. Go2, R1, G1, H2 and As2 clients are implemented in this release.
+`RobotType.GO2`, `AS2`, `R1`, `G1`, `H2` (values `"Go2"`, `"As2"`, `"R1"`, `"G1"`, `"H2"`). `RobotType.parse(value)` accepts a member or a name in any case. The robot type selects the cloud application headers and the multicast discovery group. Clients for all five robots are implemented.
 
 ## enable_logging
 

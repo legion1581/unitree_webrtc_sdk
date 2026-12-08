@@ -102,4 +102,4 @@ Not exposed by the SDK:
 
 ## Examples
 
-The repository's `examples/as2/` folder has `sport_client.py` (interactive motion menu), `audio_client.py` (speech, volume, light) and `front_camera.py` (snapshot and live video). `examples/common/` covers async use, several robots and fault reports.
+The repository's `examples/as2/` folder has `sport_client.py` (interactive motion menu), `audio_client.py` (speech, volume, light), `front_camera.py` (snapshot and live video) and `lowstate.py` (IMU, motor and battery state). `examples/common/` covers async use, several robots and fault reports.

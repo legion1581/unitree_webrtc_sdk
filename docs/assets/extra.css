@@ -17,7 +17,6 @@
 }
 
 /* header logo */
-.md-header__button.md-logo img, .md-header__button.md-logo svg { height: 1.7rem; width: auto; }
 
 /* hero */
 .hero { margin: -0.8rem 0 1.6rem; }
@@ -83,3 +82,6 @@
 .clip-dialog__close:focus-visible { outline: 2px solid var(--md-accent-fg-color); }
 .clip-dialog__close:hover { background: var(--md-default-fg-color--lightest); color: var(--md-default-fg-color); }
 .clip-dialog__body .robot-clip { max-width: none; margin: 0; border: 0; border-top: 1px solid var(--md-default-fg-color--lightest); border-radius: 0; }
+
+/* header: title only, no logo */
+.md-header__button.md-logo { display: none; }

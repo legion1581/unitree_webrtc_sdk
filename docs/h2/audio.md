@@ -5,9 +5,9 @@ Speech (offline TTS), speaker volume, head LED, WAV playback and the voice assis
 | | |
 |---|---|
 | Service | `voice` (`rt/api/voice/request`) |
-| Client | `unitree_webrtc_sdk.h2.audio.audio_client.AudioClient` |
+| Client | `unitree_webrtc_sdk.h2.audio.h2_audio_client.AudioClient` |
 | Async twin | `AsyncAudioClient` |
-| Constants | `unitree_webrtc_sdk.h2.audio.audio_client` (`ROBOT_API_ID_AUDIO_*`, `TTS_SPEAKER_*`, `VUI_MODE_*`, `AUDIO_PLAY_STATE_TOPIC`, `AUDIO_ERR_FAILED`) |
+| Constants | `unitree_webrtc_sdk.h2.audio.h2_audio_api` (`ROBOT_API_ID_AUDIO_*`, `TTS_SPEAKER_*`, `VUI_MODE_*`, `AUDIO_PLAY_STATE_TOPIC`, `AUDIO_ERR_FAILED`) |
 | State topic | `rt/audio_msg/filter` |
 | Error code | Every failure is **`100`** (bad JSON, missing key, value out of range, cannot play) |
 
@@ -122,8 +122,8 @@ done.wait(15)
 ```python
 import time
 from unitree_webrtc_sdk import RobotConnection, ChannelFactoryInitialize
-from unitree_webrtc_sdk.h2.audio.audio_client import TTS_SPEAKER_ENGLISH, VUI_MODE_PUSH_TO_TALK
-from unitree_webrtc_sdk.h2.audio.audio_client import AudioClient
+from unitree_webrtc_sdk.h2.audio.h2_audio_api import TTS_SPEAKER_ENGLISH, VUI_MODE_PUSH_TO_TALK
+from unitree_webrtc_sdk.h2.audio.h2_audio_client import AudioClient
 
 conn = RobotConnection("192.168.123.161", aes_key="<32 hex chars>", robot="H2").connect()
 ChannelFactoryInitialize(conn)

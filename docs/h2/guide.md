@@ -88,7 +88,7 @@ arm.ExecuteAction(99)                       # ... until released (or after 20 s)
 ## Voice
 
 ```python
-from unitree_webrtc_sdk.h2.audio.audio_client import AudioClient
+from unitree_webrtc_sdk.h2.audio.h2_audio_client import AudioClient
 
 audio = AudioClient()
 audio.Init()

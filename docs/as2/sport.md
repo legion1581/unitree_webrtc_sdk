@@ -37,32 +37,32 @@ Every API moves the robot between FSM states. The current state is `mode` in [`r
 
 | ID | Name | Entered by | Leaves to |
 |---|---|---|---|
-| 0 | PASSIVE | `Damp()`, a fall with auto-recovery off | `RecoveryStand()` → 3, `StandUp()` → 2 |
-| 1 | STAND_DOWN | `StandDown()` | `StandUp()` → 2, `RecoveryStand()` → 3, `Damp()` |
-| 2 | STAND_UP | `StandUp()` | `BalanceStand()` → 3, `StandDown()` |
-| 3 | NORMAL_WALK | `BalanceStand()`, `SwitchGait(0)`, end of every gesture | the default walking state |
-| 4 | SPORT_MODE | `SwitchGait(1)` | run gait |
-| 5 | CLIMB_MODE | `SwitchGait(2)` | climb gait |
-| 6 | LEFT_SIDE_GAIT | `LeftSideGait(True)` | `LeftSideGait(False)` → 3 |
-| 7 | RIGHT_SIDE_GAIT | `RightSideGait(True)` | `RightSideGait(False)` → 3 |
-| 8 | HANDSTAND | `HandStand(True)` | `HandStand(False)` → 3 |
-| 9 | BIPED_STAND | `BipedStand(True)` | `BipedStand(False)` → 3 |
+| 0 <span class="clip-open" data-robot="as2" data-clips="damp:Damp"></span> | PASSIVE | `Damp()`, a fall with auto-recovery off | `RecoveryStand()` → 3, `StandUp()` → 2 |
+| 1 <span class="clip-open" data-robot="as2" data-clips="stand_down_up:StandDown → StandUp"></span> | STAND_DOWN | `StandDown()` | `StandUp()` → 2, `RecoveryStand()` → 3, `Damp()` |
+| 2 <span class="clip-open" data-robot="as2" data-clips="stand_down_up:StandDown → StandUp,balance_stand:BalanceStand"></span> | STAND_UP | `StandUp()` | `BalanceStand()` → 3, `StandDown()` |
+| 3 <span class="clip-open" data-robot="as2" data-clips="walk_forward:Forward,walk_left:Side step left,turn_right:Turn right"></span> | NORMAL_WALK | `BalanceStand()`, `SwitchGait(0)`, end of every gesture | the default walking state |
+| 4 <span class="clip-open" data-robot="as2" data-clips="run:Run gait"></span> | SPORT_MODE | `SwitchGait(1)` | run gait |
+| 5 <span class="clip-open" data-robot="as2" data-clips="climb:Climb gait"></span> | CLIMB_MODE | `SwitchGait(2)` | climb gait |
+| 6 <span class="clip-open" data-robot="as2" data-clips="left_side_gait:LeftSideGait"></span> | LEFT_SIDE_GAIT | `LeftSideGait(True)` | `LeftSideGait(False)` → 3 |
+| 7 <span class="clip-open" data-robot="as2" data-clips="right_side_gait:RightSideGait"></span> | RIGHT_SIDE_GAIT | `RightSideGait(True)` | `RightSideGait(False)` → 3 |
+| 8 <span class="clip-open" data-robot="as2" data-clips="hand_stand:HandStand"></span> | HANDSTAND | `HandStand(True)` | `HandStand(False)` → 3 |
+| 9 <span class="clip-open" data-robot="as2" data-clips="biped_stand:BipedStand"></span> | BIPED_STAND | `BipedStand(True)` | `BipedStand(False)` → 3 |
 | 10, 11 | FRONT_FLIP, BACK_FLIP | not reachable through the API | |
-| 12 | RECOVERY | `RecoveryStand()`, a fall with auto-recovery on | 3 when standing |
-| 13 | BASE_HEIGHT | `BodyHeight(h)` | `BalanceStand()` → 3 |
+| 12 <span class="clip-open" data-robot="as2" data-clips="recovery_stand:RecoveryStand"></span> | RECOVERY | `RecoveryStand()`, a fall with auto-recovery on | 3 when standing |
+| 13 <span class="clip-open" data-robot="as2" data-clips="body_height:BodyHeight"></span> | BASE_HEIGHT | `BodyHeight(h)` | `BalanceStand()` → 3 |
 | 14 | POSE | not reachable through the API | |
-| 15 | EULER | `Euler(r, p, y)` | `BalanceStand()` → 3 |
-| 16 | BAI_NIAN | `Greeting()` | 3 when done |
-| 17 | BI_XIN | `Heart()` | 3 when done |
-| 18 | CONTENT | `Content()` | 3 when done |
-| 19 | DANCE1 | `Dance1()` | 3 when done |
-| 20 | DANCE2 | `Dance2()` | 3 when done |
-| 21 | HANDSHAKE | `HandShake()` | 3 when done |
-| 22 | STRETCH | `Stretch()` | 3 when done |
-| 23 | SIT | `Sit(True)` | `Sit(False)` → 3 |
-| 24 | FRONT_JUMP | `FrontJump()` | 3 when done |
-| 25 | PUSHUP | `PushUp()` | 3 when done |
-| 26 | UP_JUMP | `UpJump()` | 3 when done |
+| 15 <span class="clip-open" data-robot="as2" data-clips="euler:Euler"></span> | EULER | `Euler(r, p, y)` | `BalanceStand()` → 3 |
+| 16 <span class="clip-open" data-robot="as2" data-clips="greeting:Greeting"></span> | BAI_NIAN | `Greeting()` | 3 when done |
+| 17 <span class="clip-open" data-robot="as2" data-clips="heart:Heart"></span> | BI_XIN | `Heart()` | 3 when done |
+| 18 <span class="clip-open" data-robot="as2" data-clips="content:Content"></span> | CONTENT | `Content()` | 3 when done |
+| 19 <span class="clip-open" data-robot="as2" data-clips="dance1:Dance1"></span> | DANCE1 | `Dance1()` | 3 when done |
+| 20 <span class="clip-open" data-robot="as2" data-clips="dance2:Dance2"></span> | DANCE2 | `Dance2()` | 3 when done |
+| 21 <span class="clip-open" data-robot="as2" data-clips="handshake:HandShake"></span> | HANDSHAKE | `HandShake()` | 3 when done |
+| 22 <span class="clip-open" data-robot="as2" data-clips="stretch:Stretch"></span> | STRETCH | `Stretch()` | 3 when done |
+| 23 <span class="clip-open" data-robot="as2" data-clips="sit:Sit"></span> | SIT | `Sit(True)` | `Sit(False)` → 3 |
+| 24 <span class="clip-open" data-robot="as2" data-clips="front_jump:FrontJump"></span> | FRONT_JUMP | `FrontJump()` | 3 when done |
+| 25 <span class="clip-open" data-robot="as2" data-clips="push_up:PushUp"></span> | PUSHUP | `PushUp()` | 3 when done |
+| 26 <span class="clip-open" data-robot="as2" data-clips="up_jump:UpJump"></span> | UP_JUMP | `UpJump()` | 3 when done |
 
 `progress` in `rt/sportmodestate` is `1` while a transition or gesture runs and `0` otherwise.
 
@@ -111,8 +111,8 @@ All methods return the RPC code (`0` = accepted, `-1` = not allowed in the curre
 | Method | api_id | Parameter JSON | Returns | Notes |
 |---|---|---|---|---|
 | `Damp()` <span class="clip-open" data-robot="as2" data-clips="damp:Damp"></span> | 1001 | – | code | Motors passive, robot drops. Priority 1. |
-| `BalanceStand()` | 1002 | – | code | Back to NORMAL_WALK from stand-up, run / climb gait, body height or Euler. |
-| `StopMove()` | 1003 | – | code | Stop walking. Priority 1. |
+| `BalanceStand()` <span class="clip-open" data-robot="as2" data-clips="balance_stand:BalanceStand"></span> | 1002 | – | code | Back to NORMAL_WALK from stand-up, run / climb gait, body height or Euler. |
+| `StopMove()` <span class="clip-open" data-robot="as2" data-clips="stop_move:StopMove"></span> | 1003 | – | code | Stop walking. Priority 1. |
 | `StandUp()` <span class="clip-open" data-robot="as2" data-clips="stand_down_up:StandDown → StandUp"></span> | 1004 | – | code | Stand with locked joints (STAND_UP). |
 | `StandDown()` <span class="clip-open" data-robot="as2" data-clips="stand_down_up:StandDown → StandUp"></span> | 1005 | – | code | Lie down with locked joints. |
 | `RecoveryStand()` <span class="clip-open" data-robot="as2" data-clips="recovery_stand:RecoveryStand from the back"></span> | 1006 | – | code | Get up from lying (also on the back) into NORMAL_WALK. |
@@ -120,7 +120,7 @@ All methods return the RPC code (`0` = accepted, `-1` = not allowed in the curre
 | `Move(vx, vy, vyaw)` <span class="clip-open" data-robot="as2" data-clips="walk_forward:Forward 0.5 m/s,walk_left:Sideways left,turn_right:Turn right (-vyaw)"></span> | 1008 | `{"x": vx, "y": vy, "z": vyaw}` | code | Each command lasts about 1 s; resend at 10 Hz or more. |
 | `SwitchGait(gait)` <span class="clip-open" data-robot="as2" data-clips="run:Run 1.5 m/s,climb:Climb"></span> | 1011 | `{"data": 0 \| 1 \| 2}` | code | Walk, run, climb. |
 | `BodyHeight(height)` <span class="clip-open" data-robot="as2" data-clips="body_height:BodyHeight 0.45 → 0.30"></span> | 1013 | `{"data": float}` | code | Standing height, m. |
-| `SpeedLevel(level)` | 1015 | `{"data": 0 \| 1}` | code | Low / high speed range. |
+| `SpeedLevel(level)` <span class="clip-open" data-robot="as2" data-clips="speed_level:SpeedLevel 0 then 1"></span> | 1015 | `{"data": 0 \| 1}` | code | Low / high speed range. |
 | `LeftSideGait(enter=True)` <span class="clip-open" data-robot="as2" data-clips="left_side_gait:LeftSideGait"></span> | 1016 | `{"data": 1 \| 0}` | code | |
 | `RightSideGait(enter=True)` <span class="clip-open" data-robot="as2" data-clips="right_side_gait:RightSideGait"></span> | 1017 | `{"data": 1 \| 0}` | code | |
 | `HandStand(enter=True)` <span class="clip-open" data-robot="as2" data-clips="hand_stand:HandStand"></span> | 1018 | `{"data": 1 \| 0}` | code | On the front legs. |

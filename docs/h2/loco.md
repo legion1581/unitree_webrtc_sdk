@@ -50,18 +50,18 @@ Every mode change is one request: `SetFsmId(id)` (api_id 7101). The helpers (`Da
 | id | Constant | Name (`H2_FSM_NAMES`) | Helper | Description |
 |---|---|---|---|---|
 | 0 | `H2_FSM_INVALID` | Invalid | | State at power-on |
-| 1 | `H2_FSM_PASSIVE` | Passive | `Damp()` | Joints damped; the robot sinks if standing. Reachable from every state. |
-| 2 | `H2_FSM_PROTECTION` | Protection | | Fixed pose, no balance |
-| 3 | `H2_FSM_SIT` | Sit | | Fixed seated pose, no balance |
-| 4 | `H2_FSM_FIX_STAND` | FixStand | `FixStand()` | Fixed standing pose, no balance. Start point for `HybridWalk()`. |
-| 550 | `H2_FSM_MIMIC` | HumanMimicGlobal | `PlayMimicMotion()` | Dances, see [Dances](#dances) |
-| 601 | `H2_FSM_HYBRID_WALK` | HybridWalk | `HybridWalk()` | Walking, follows `Move` / `SetVelocity` and the remote |
-| 701 | `H2_FSM_WALK_NEW` | WalkNew | `WalkNew()` | Walking, follows **only** the remote sticks |
-| 703 | `H2_FSM_PHASE_WALK` | PhaseWalk | `PhaseWalk()` | Walking, follows `Move` / `SetVelocity` and the remote; [Arm](arm.md) gestures and the handshake run here |
-| 802 | `H2_FSM_GET_UP` | Getup | `GetUp()` | Get up from lying face up or face down; ends in 601 |
-| 803 | `H2_FSM_LIE_DOWN` | Liedown | `LieDown()` | Lie down on the floor; ends in Passive |
-| 1100 | `H2_FSM_INBOX` | Inbox | | Steps in place, then waits for the remote, see [Inbox](#inbox-1100) |
-| 1101 | `H2_FSM_READY_BOX` | ReadyBox | | Packing pose, from Passive with the robot supported |
+| 1 <span class="clip-open" data-robot="h2" data-clips="damp:Damp"></span> | `H2_FSM_PASSIVE` | Passive | `Damp()` | Joints damped; the robot sinks if standing. Reachable from every state. |
+| 2 <span class="clip-open" data-robot="h2" data-clips="protection:Protection"></span> | `H2_FSM_PROTECTION` | Protection | | Fixed pose, no balance |
+| 3 <span class="clip-open" data-robot="h2" data-clips="sit:Sit"></span> | `H2_FSM_SIT` | Sit | | Fixed seated pose, no balance |
+| 4 <span class="clip-open" data-robot="h2" data-clips="fix_stand:FixStand → HybridWalk"></span> | `H2_FSM_FIX_STAND` | FixStand | `FixStand()` | Fixed standing pose, no balance. Start point for `HybridWalk()`. |
+| 550 <span class="clip-open" data-robot="h2" data-clips="mimic_402:dance 402,mimic_405:dance 405"></span> | `H2_FSM_MIMIC` | HumanMimicGlobal | `PlayMimicMotion()` | Dances, see [Dances](#dances) |
+| 601 <span class="clip-open" data-robot="h2" data-clips="hybrid_walk:HybridWalk,walk_forward:Forward,walk_left:Side step left,turn_left:Turn left"></span> | `H2_FSM_HYBRID_WALK` | HybridWalk | `HybridWalk()` | Walking, follows `Move` / `SetVelocity` and the remote |
+| 701 <span class="clip-open" data-robot="h2" data-clips="walk_new:WalkNew (sticks)"></span> | `H2_FSM_WALK_NEW` | WalkNew | `WalkNew()` | Walking, follows **only** the remote sticks |
+| 703 <span class="clip-open" data-robot="h2" data-clips="phase_walk:PhaseWalk,phase_walk_forward:Forward"></span> | `H2_FSM_PHASE_WALK` | PhaseWalk | `PhaseWalk()` | Walking, follows `Move` / `SetVelocity` and the remote; [Arm](arm.md) gestures and the handshake run here |
+| 802 <span class="clip-open" data-robot="h2" data-clips="get_up:GetUp"></span> | `H2_FSM_GET_UP` | Getup | `GetUp()` | Get up from lying face up or face down; ends in 601 |
+| 803 <span class="clip-open" data-robot="h2" data-clips="lie_down:LieDown"></span> | `H2_FSM_LIE_DOWN` | Liedown | `LieDown()` | Lie down on the floor; ends in Passive |
+| 1100 <span class="clip-open" data-robot="h2" data-clips="inbox:Inbox"></span> | `H2_FSM_INBOX` | Inbox | | Steps in place, then waits for the remote, see [Inbox](#inbox-1100) |
+| 1101 <span class="clip-open" data-robot="h2" data-clips="ready_box:ReadyBox"></span> | `H2_FSM_READY_BOX` | ReadyBox | | Packing pose, from Passive with the robot supported |
 
 `H2_FSM_NAMES` also names the ids that the robot does not enter over this API (100, 502, 503, 504, 515). `H2_WALK_FSM_IDS` holds the walking states (601, 701, 703); `H2_VELOCITY_FSM_IDS` the ones that follow `SetVelocity` / `Move` (601, 703).
 
@@ -110,13 +110,13 @@ loco.Damp(); loco.GetUp()          # ends in 601
 | `SetBalanceMode(mode)` / `SetSwingHeight(h)` / `SetStandHeight(h)` / `SetSpeedMode(mode)` | 7102 / 7103 / 7104 / 7107 | `{"data": value}` | code | Answer 0; the H2 controllers do not use them |
 | `SetVelocity(vx, vy, omega, duration=1.0)` <span class="clip-open" data-robot="h2" data-clips="walk_forward:Forward,walk_back:Backward,walk_left:Side step left,turn_left:Turn left (+omega),phase_walk_forward:PhaseWalk forward"></span> | 7105 | `{"velocity": [vx, vy, omega], "duration": s}` | code | |
 | `Move(vx, vy, vyaw, continous_move=False)` <span class="clip-open" data-robot="h2" data-clips="walk_forward:Forward,walk_back:Backward,walk_left:Side step left,turn_left:Turn left (+omega),phase_walk_forward:PhaseWalk forward"></span> | 7105 | as above, `duration` 1 s or 864000 s | code | |
-| `StopMove()` | 7105 | `{"velocity": [0, 0, 0], "duration": 1.0}` | code | |
+| `StopMove()` <span class="clip-open" data-robot="h2" data-clips="stop_move:StopMove"></span> | 7105 | `{"velocity": [0, 0, 0], "duration": 1.0}` | code | |
 | `SetTaskId(task_id)`, `ShakeHand()` <span class="clip-open" data-robot="h2" data-clips="shake_hand:ShakeHand"></span> | 7106 | `{"data": 0..3}` | code | `7303` above 3; `ShakeHand(1)` also releases the arm |
-| `SetPunchApi(ids)` *(extension)* | 7108 | `{"data": [int, ...]}` | code | Queue dances in 550 |
+| `SetPunchApi(ids)` *(extension)* <span class="clip-open" data-robot="h2" data-clips="mimic_403:dance 403"></span> | 7108 | `{"data": [int, ...]}` | code | Queue dances in 550 |
 | `SetArmSdkStatus(enable)` *(extension)* | 7109 | `{"data": bool}` | code | |
 | `MotionStop()`, `StopMimicMotion()` *(extension)* | 7202 | `{}` | code | Stops a dance |
-| `Damp()`, `FixStand()` | 7101 | `{"data": 1 \| 4}` | code | |
-| `HybridWalk()`, `WalkNew()`, `PhaseWalk()` | 7101 | `{"data": 601 \| 701 \| 703}` | code | |
+| `Damp()`, `FixStand()` <span class="clip-open" data-robot="h2" data-clips="damp:Damp,fix_stand:FixStand → HybridWalk"></span> | 7101 | `{"data": 1 \| 4}` | code | |
+| `HybridWalk()`, `WalkNew()`, `PhaseWalk()` <span class="clip-open" data-robot="h2" data-clips="hybrid_walk:HybridWalk,walk_new:WalkNew,phase_walk:PhaseWalk"></span> | 7101 | `{"data": 601 \| 701 \| 703}` | code | |
 | `LieDown()` <span class="clip-open" data-robot="h2" data-clips="lie_down:LieDown"></span>, `GetUp()` <span class="clip-open" data-robot="h2" data-clips="get_up:GetUp"></span> | 7101 | `{"data": 803 \| 802}` | code | |
 
 *Extension* = extra robot function. Other api_ids return `3203`.

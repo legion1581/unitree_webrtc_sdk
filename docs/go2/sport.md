@@ -77,8 +77,8 @@ All methods return the RPC code (`0` = accepted). Getters return `(code, value)`
 | Method | api_id | Parameter JSON | Returns | Module | Notes |
 |---|---|---|---|---|---|
 | `Damp()` <span class="clip-open" data-robot="go2" data-clips="damp:Damp"></span> | 1001 | – | code | both | Motors passive. Priority 1. |
-| `BalanceStand()` | 1002 | – | code | both | See [details](#balancestand). |
-| `StopMove()` | 1003 | – | code | both | Back to `FreeWalk`. Priority 1. |
+| `BalanceStand()` <span class="clip-open" data-robot="go2" data-clips="balance_stand:BalanceStand"></span> | 1002 | – | code | both | See [details](#balancestand). |
+| `StopMove()` <span class="clip-open" data-robot="go2" data-clips="stop_move:StopMove"></span> | 1003 | – | code | both | Back to `FreeWalk`. Priority 1. |
 | `StandUp()` <span class="clip-open" data-robot="go2" data-clips="stand_down_up:StandDown → StandUp"></span> | 1004 | – | code | both | Stand with locked joints. |
 | `StandDown()` <span class="clip-open" data-robot="go2" data-clips="stand_down_up:StandDown → StandUp"></span> | 1005 | – | code | both | Lie down. |
 | `RecoveryStand()` <span class="clip-open" data-robot="go2" data-clips="recovery_stand:RecoveryStand from the back"></span> | 1006 | – | code | AI | Get up into `FreeWalk`, also from lying on the back. |
@@ -86,10 +86,10 @@ All methods return the RPC code (`0` = accepted). Getters return `(code, value)`
 | `Move(vx, vy, vyaw)` <span class="clip-open" data-robot="go2" data-clips="walk_forward:Forward 0.6 m/s,walk_back:Backward,walk_left:Sideways left,turn_left:Turn left (+vyaw)"></span> | 1008 | `{"x": vx, "y": vy, "z": vyaw}` | code | both | No reply. Resend at >= 20 Hz. |
 | `Sit()` <span class="clip-open" data-robot="go2" data-clips="sit:Sit → RiseSit"></span> | 1009 | – | code | classic | Replies when seated (<= 5 s). |
 | `RiseSit()` <span class="clip-open" data-robot="go2" data-clips="sit:Sit → RiseSit"></span> | 1010 | – | code | classic | Replies when up (<= 5 s). |
-| `SpeedLevel(level)` | 1015 | `{"data": int}` | code | AI | Only `1` (fast) or `-1` (slow). |
+| `SpeedLevel(level)` <span class="clip-open" data-robot="go2" data-clips="speed_level:SpeedLevel -1 then 1"></span> | 1015 | `{"data": int}` | code | AI | Only `1` (fast) or `-1` (slow). |
 | `Hello()` <span class="clip-open" data-robot="go2" data-clips="hello:Hello"></span> | 1016 | – | code | classic | Wave; about 5 s. |
 | `Stretch()` <span class="clip-open" data-robot="go2" data-clips="stretch:Stretch"></span> | 1017 | – | code | classic | <= 7 s. |
-| `ContinuousGait(flag)` *(extension)* | 1019 | `{"data": bool}` | code | classic | Sets the continuous-gait flag. |
+| `ContinuousGait(flag)` *(extension)* <span class="clip-open" data-robot="go2" data-clips="continuous_gait:ContinuousGait"></span> | 1019 | `{"data": bool}` | code | classic | Sets the continuous-gait flag. |
 | `Content()` <span class="clip-open" data-robot="go2" data-clips="content:Content"></span> | 1020 | – | code | classic | "Happy" gesture, <= 6 s. |
 | `Dance1()` <span class="clip-open" data-robot="go2" data-clips="dance1:Dance1"></span> | 1022 | – | code | classic | About 18 s; can answer `4201`, see above. |
 | `Dance2()` <span class="clip-open" data-robot="go2" data-clips="dance2:Dance2"></span> | 1023 | – | code | classic | Answers `4201` after 40 s, see above. |
@@ -104,22 +104,22 @@ All methods return the RPC code (`0` = accepted). Getters return `(code, value)`
 | `Heart()` | 1036 | – | code | classic | Paw heart; <= 9 s. |
 | `StaticWalk()` <span class="clip-open" data-robot="go2" data-clips="static_walk:StaticWalk"></span> | 1061 | – | code | classic | Regular walking gait. |
 | `TrotRun()` <span class="clip-open" data-robot="go2" data-clips="trot_run:TrotRun"></span> | 1062 | – | code | classic | Regular running gait. |
-| `EconomicGait()` | 1063 | – | code | classic | Endurance gait. |
+| `EconomicGait()` <span class="clip-open" data-robot="go2" data-clips="economic_gait:EconomicGait"></span> | 1063 | – | code | classic | Endurance gait. |
 | `LeftFlip()` <span class="clip-open" data-robot="go2" data-clips="left_flip:LeftFlip"></span> | 2041 | – | code | AI | Gated. Replies at once; flip about 3 s. |
 | `BackFlip()` <span class="clip-open" data-robot="go2" data-clips="back_flip:BackFlip"></span> | 2043 | – | code | AI | Gated. Replies at once; flip about 3 s. |
 | `HandStand(flag)` <span class="clip-open" data-robot="go2" data-clips="hand_stand:HandStand"></span> | 2044 | `{"data": bool}` | code | AI | Gated. |
-| `FreeWalk()` | 2045 | – | code | AI | Default AI walking ("agile" mode). |
+| `FreeWalk()` <span class="clip-open" data-robot="go2" data-clips="free_walk:FreeWalk"></span> | 2045 | – | code | AI | Default AI walking ("agile" mode). |
 | `FreeBound(flag)` <span class="clip-open" data-robot="go2" data-clips="free_bound:FreeBound"></span> | 2046 | `{"data": bool}` | code | AI | Gated. Bounding gait. |
 | `FreeJump(flag)` <span class="clip-open" data-robot="go2" data-clips="free_jump:FreeJump"></span> | 2047 | `{"data": bool}` | code | AI | Gated. Jumping gait. |
-| `FreeAvoid(flag)` | 2048 | `{"data": bool}` | code | AI | Gated. Avoidance mode. |
-| `ClassicWalk(flag)` | 2049 | `{"data": bool}` | code | AI | "Walk Stair" in the app. |
+| `FreeAvoid(flag)` <span class="clip-open" data-robot="go2" data-clips="free_avoid:FreeAvoid"></span> | 2048 | `{"data": bool}` | code | AI | Gated. Avoidance mode. |
+| `ClassicWalk(flag)` <span class="clip-open" data-robot="go2" data-clips="classic_walk:ClassicWalk"></span> | 2049 | `{"data": bool}` | code | AI | "Walk Stair" in the app. |
 | `WalkUpright(flag)` <span class="clip-open" data-robot="go2" data-clips="walk_upright:WalkUpright"></span> | 2050 | `{"data": bool}` | code | AI | Gated. Walk on the hind legs. |
 | `CrossStep(flag)` <span class="clip-open" data-robot="go2" data-clips="cross_step:CrossStep"></span> | 2051 | `{"data": bool}` | code | AI | Gated. |
 | `AutoRecoverySet(enabled)` | 2054 | `{"data": bool}` | code | AI | Also `AutoRecoverSet(flag)` (C++ spelling). |
 | `AutoRecoveryGet()` | 2055 | – | `(code, bool)` | AI | Also `AutoRecoverGet()`. |
 | `ForceFollow(flag)` *(extension)* | 2056 | `{"data": bool}` | code | AI | Leash mode. Alias `LeadFollow(flag)`. |
 | `SwitchAvoidMode()` | 2058 | – | code | AI | Gated. Enables avoidance in AI modes; not a toggle. |
-| `RageMode(flag)` *(extension)* | 2059 | `{"data": bool}` | code | AI | Gated. |
+| `RageMode(flag)` *(extension)* <span class="clip-open" data-robot="go2" data-clips="rage_mode:RageMode (sticks)"></span> | 2059 | `{"data": bool}` | code | AI | Gated. |
 
 **Gated** = listed in `SPORT_API_IDS_TRICK_GATED`; see [Trick gating](#trick-gating).
 
@@ -257,16 +257,16 @@ All except `ClassicWalk` and `ForceFollow` are gated. Most AI modes (all except 
 
 | Method | Mode |
 |---|---|
-| `FreeWalk()` | Default AI walking (no flag) |
+| `FreeWalk()` <span class="clip-open" data-robot="go2" data-clips="free_walk:FreeWalk"></span> | Default AI walking (no flag) |
 | `FreeBound(flag)` <span class="clip-open" data-robot="go2" data-clips="free_bound:FreeBound"></span> | Bounding gait |
 | `FreeJump(flag)` <span class="clip-open" data-robot="go2" data-clips="free_jump:FreeJump"></span> | Jumping gait |
-| `FreeAvoid(flag)` | Walking with obstacle avoidance |
-| `ClassicWalk(flag)` | Stair-capable gait ("Walk Stair" in the app) |
+| `FreeAvoid(flag)` <span class="clip-open" data-robot="go2" data-clips="free_avoid:FreeAvoid"></span> | Walking with obstacle avoidance |
+| `ClassicWalk(flag)` <span class="clip-open" data-robot="go2" data-clips="classic_walk:ClassicWalk"></span> | Stair-capable gait ("Walk Stair" in the app) |
 | `HandStand(flag)` <span class="clip-open" data-robot="go2" data-clips="hand_stand:HandStand"></span> | Hand stand (front legs). Entered from StandUp, FreeWalk, ClassicWalk or RageMode with the sticks idle. |
 | `WalkUpright(flag)` <span class="clip-open" data-robot="go2" data-clips="walk_upright:WalkUpright"></span> | Stand and walk on the hind legs ("BackStand") |
 | `CrossStep(flag)` <span class="clip-open" data-robot="go2" data-clips="cross_step:CrossStep"></span> | Cross-step gait |
 | `ForceFollow(flag)` / `LeadFollow(flag)` | Leash mode: the robot follows when pulled ("Leash" in the app) |
-| `RageMode(flag)` | Aggressive fast walking, driven only by the remote's sticks |
+| `RageMode(flag)` <span class="clip-open" data-robot="go2" data-clips="rage_mode:RageMode (sticks)"></span> | Aggressive fast walking, driven only by the remote's sticks |
 
 While in `HandStand` or `WalkUpright`, classic-module APIs return `401001`. Call the mode with `False` or `StopMove()` first.
 

@@ -56,7 +56,7 @@ RobotConnection(
     username=None,            # Unitree account (Remote only)
     password=None,
     region="global",          # "global" or "cn" cloud (Remote only)
-    robot="Go2",              # RobotType or its name: Go2, G1, R1, H2, As2
+    robot="Go2",              # RobotType or its name: Go2, As2, R1, G1, H2
     name=None,                # label used in logs; default: serial number or IP
     connect_timeout=15.0,     # seconds to wait for the data channel to open
     request_timeout=5.0,      # default RPC timeout of every client bound to it
@@ -103,7 +103,7 @@ conn = RobotConnection.from_env(request_timeout=10.0).connect()
 
 ## The AES key
 
-On Go2, G1, R1, H2 and As2 the local WebRTC handshake is encrypted with a **per-robot AES-128 key**. Pass it as `aes_key`: 16 bytes written as 32 hex characters. The key is needed for `LocalAP` and `LocalSTA`. `Remote` connections do not use it. Older firmware uses a fixed key that the transport handles on its own, so `aes_key` is ignored there.
+On every robot the local WebRTC handshake is encrypted with a **per-robot AES-128 key**. Pass it as `aes_key`: 16 bytes written as 32 hex characters. The key is needed for `LocalAP` and `LocalSTA`. `Remote` connections do not use it. Older firmware uses a fixed key that the transport handles on its own, so `aes_key` is ignored there.
 
 The key belongs to the robot and does not change when the robot is paired again. Unitree's cloud stores it for the account the robot is bound to. The transport package includes a command that reads it with your Unitree account:
 

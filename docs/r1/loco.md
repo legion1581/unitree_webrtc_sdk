@@ -46,22 +46,22 @@ Every mode change is one request: `SetFsmId(id)` (api_id 7101). The helpers (`Da
 
 | id | Constant | Name (`R1_FSM_NAMES`) | Helper | Description |
 |---|---|---|---|---|
-| 0 | `R1_FSM_ZERO_TORQUE` | ZeroTorque | `ZeroTorque()` | All joints passive. State at power-on. |
-| 1 | `R1_FSM_DAMP` | Damp | `Damp()` | Joints damped; the robot sinks if standing. Reachable from every state. |
-| 4 | `R1_FSM_STANCE` | Stance | `Stance()`, `StandUp()` | Locked stand, no balance control. Start point for `Start()`, the dances and `SitDown()`. |
+| 0 <span class="clip-open" data-robot="r1" data-clips="zero_torque:ZeroTorque"></span> | `R1_FSM_ZERO_TORQUE` | ZeroTorque | `ZeroTorque()` | All joints passive. State at power-on. |
+| 1 <span class="clip-open" data-robot="r1" data-clips="damp:Damp"></span> | `R1_FSM_DAMP` | Damp | `Damp()` | Joints damped; the robot sinks if standing. Reachable from every state. |
+| 4 <span class="clip-open" data-robot="r1" data-clips="stance:Stance → Start"></span> | `R1_FSM_STANCE` | Stance | `Stance()`, `StandUp()` | Locked stand, no balance control. Start point for `Start()`, the dances and `SitDown()`. |
 | 5 | `R1_FSM_KEEP` | Keep | | Transitional |
 | 6 | `R1_FSM_MOVE_TO` | MoveTo | | Transition into Stance (reported while `Stance()` runs) |
-| 7 | `R1_FSM_SIT_DOWN` | SitDown | `SitDown()` | Sit down on a chair |
-| 811 | `R1_FSM_LOCOMOTION` | Locomotion | `Start()` | Balance controller: standing, walking and running. Air uses 830 automatically. |
-| 816 | `R1_FSM_ARM_SDK_LOCOMOTION` | ArmSdkLocomotion | | Walking with the arms under gesture control. Entered automatically during a gesture, back to 811 afterwards (Air: 831 / 830). |
+| 7 <span class="clip-open" data-robot="r1" data-clips="sit_chair:SitDown"></span> | `R1_FSM_SIT_DOWN` | SitDown | `SitDown()` | Sit down on a chair |
+| 811 <span class="clip-open" data-robot="r1" data-clips="walk_forward:Forward,walk_left:Side step left,turn_left:Turn left"></span> | `R1_FSM_LOCOMOTION` | Locomotion | `Start()` | Balance controller: standing, walking and running. Air uses 830 automatically. |
+| 816 <span class="clip-open" data-robot="r1" data-clips="arm_sdk_locomotion:gesture while walking"></span> | `R1_FSM_ARM_SDK_LOCOMOTION` | ArmSdkLocomotion | | Walking with the arms under gesture control. Entered automatically during a gesture, back to 811 afterwards (Air: 831 / 830). |
 | 812, 813, 814, 815, 830, 831, 832, 833 | `R1_FSM_*` | see `R1_FSM_NAMES` | | Other locomotion variants |
-| 701 | `R1_FSM_LIE_TO_STAND` | Lie2StandUp | `Lie2StandUp()` | Get up from lying, face up or face down |
-| 702 | `R1_FSM_STAND_TO_LIE` | StandUp2Lie | `StandUp2Lie()` | Lie down on the back; ends in Damp |
-| 602 | `R1_FSM_DANCE_1` | Dance1 | `Dance(602)` | |
-| 603 | `R1_FSM_DANCE_2` | Dance2 | `Dance(603)` | Pro / EDU |
-| 604 | `R1_FSM_DANCE_3` | Dance3 | `Dance(604)` | |
-| 607 | `R1_FSM_KUNG_FU` | KungFu | `Dance(607)` | |
-| 608 | `R1_FSM_DANCE_5` | Dance5 | `Dance(608)` | Pro / EDU |
+| 701 <span class="clip-open" data-robot="r1" data-clips="get_up:Lie2StandUp"></span> | `R1_FSM_LIE_TO_STAND` | Lie2StandUp | `Lie2StandUp()` | Get up from lying, face up or face down |
+| 702 <span class="clip-open" data-robot="r1" data-clips="stand_up_to_lie:StandUp2Lie"></span> | `R1_FSM_STAND_TO_LIE` | StandUp2Lie | `StandUp2Lie()` | Lie down on the back; ends in Damp |
+| 602 <span class="clip-open" data-robot="r1" data-clips="dance1:Dance1"></span> | `R1_FSM_DANCE_1` | Dance1 | `Dance(602)` | |
+| 603 <span class="clip-open" data-robot="r1" data-clips="dance2:Dance2"></span> | `R1_FSM_DANCE_2` | Dance2 | `Dance(603)` | Pro / EDU |
+| 604 <span class="clip-open" data-robot="r1" data-clips="dance3:Dance3"></span> | `R1_FSM_DANCE_3` | Dance3 | `Dance(604)` | |
+| 607 <span class="clip-open" data-robot="r1" data-clips="kungfu:KungFu"></span> | `R1_FSM_KUNG_FU` | KungFu | `Dance(607)` | |
+| 608 <span class="clip-open" data-robot="r1" data-clips="dance5:Dance5"></span> | `R1_FSM_DANCE_5` | Dance5 | `Dance(608)` | Pro / EDU |
 
 `R1_LOCOMOTION_FSM_IDS` = {811, 812, 813, 814, 815, 816, 830, 831, 832, 833}, the walking states. `R1_DANCES` = (602, 603, 604, 607, 608).
 
@@ -104,11 +104,11 @@ loco.Stance(); loco.Lie2StandUp()  # ends in walking (811)
 | `SetFsmId(fsm_id)` | 7101 | `{"data": int}` | code | `1001` / `1002` / `1003`, see below |
 | `SetVelocity(vx, vy, omega, duration=1.0)` <span class="clip-open" data-robot="r1" data-clips="walk_forward:Forward,walk_back:Backward,walk_left:Side step left,turn_left:Turn left (+omega)"></span> | 7105 | `{"velocity": [vx, vy, omega], "duration": s}` | code | Robot answers `127` when it accepts; the client returns 0 |
 | `Move(vx, vy, vyaw, continous_move=False)` <span class="clip-open" data-robot="r1" data-clips="walk_forward:Forward,walk_back:Backward,walk_left:Side step left,turn_left:Turn left (+omega)"></span> | 7105 | as above, `duration` 1 s or 864000 s | code | |
-| `StopMove()` | 7105 | `{"velocity": [0, 0, 0], "duration": 1.0}` | code | |
-| `ZeroTorque()` | 7101 | `{"data": 0}` | code | |
-| `Damp()` | 7101 | `{"data": 1}` | code | |
-| `Stance()` / `StandUp()` | 7101 | `{"data": 4}` | code | |
-| `Start()` | 7101 | `{"data": 811}` | code | Air switches to 830 by itself |
+| `StopMove()` <span class="clip-open" data-robot="r1" data-clips="stop_move:StopMove"></span> | 7105 | `{"velocity": [0, 0, 0], "duration": 1.0}` | code | |
+| `ZeroTorque()` <span class="clip-open" data-robot="r1" data-clips="zero_torque:ZeroTorque"></span> | 7101 | `{"data": 0}` | code | |
+| `Damp()` <span class="clip-open" data-robot="r1" data-clips="damp:Damp"></span> | 7101 | `{"data": 1}` | code | |
+| `Stance()` / `StandUp()` <span class="clip-open" data-robot="r1" data-clips="stance:Stance → Start"></span> | 7101 | `{"data": 4}` | code | |
+| `Start()` <span class="clip-open" data-robot="r1" data-clips="stance:Stance → Start"></span> | 7101 | `{"data": 811}` | code | Air switches to 830 by itself |
 | `SitDown()` <span class="clip-open" data-robot="r1" data-clips="sit_chair:SitDown → Start"></span> | 7101 | `{"data": 7}` | code | |
 | `Lie2StandUp()` <span class="clip-open" data-robot="r1" data-clips="get_up:Stance → Lie2StandUp"></span> | 7101 | `{"data": 701}` | code | |
 | `StandUp2Lie()` <span class="clip-open" data-robot="r1" data-clips="stand_up_to_lie:StandUp2Lie"></span> | 7101 | `{"data": 702}` | code | |

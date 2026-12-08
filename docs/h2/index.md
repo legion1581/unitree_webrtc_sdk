@@ -30,7 +30,7 @@ The bridge forwards these RPC services (`rt/api/<service>/request`).
 |---|---|---|---|
 | `sport` | `LocoClient`, `LocoStateMonitor` | `h2.loco.h2_loco_client`, `h2.loco.h2_loco_state` | [Loco](loco.md) |
 | `arm` | `H2ArmActionClient` | `h2.arm.h2_arm_action_client` | [Arm](arm.md) |
-| `voice` | `AudioClient` | `h2.audio.audio_client` | [Audio](audio.md) |
+| `voice` | `AudioClient` | `h2.audio.h2_audio_client` | [Audio](audio.md) |
 | `gpt` | `GptClient` | `h2.gpt.gpt_client` | [GPT](gpt.md) |
 | `motion_switcher` | `MotionSwitcherClient` | `comm.motion_switcher.motion_switcher_client` | [Motion Switcher](motion-switcher.md) |
 | `robot_state` | `RobotStateClient` | `h2.robot_state.robot_state_client` | [Robot State](robot-state.md) |
