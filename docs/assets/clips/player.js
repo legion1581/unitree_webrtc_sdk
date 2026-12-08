@@ -15,6 +15,7 @@ const BASE = new URL('./', import.meta.url);
 const SPIN_HZ = 1.5;                 // lidar dome revolutions per second (visual)
 const VIEW = {                       // per robot: orbit target height, distance, elevation
   r1: { z: 0.62, dist: 2.9, el: 0.22 },
+  g1: { z: 0.66, dist: 3.0, el: 0.22 },
   go2: { z: 0.28, dist: 1.9, el: 0.30 },
 };
 

@@ -145,3 +145,24 @@ nav:
           - Wireless Controller: r1/wireless-controller.md
           - Topics: r1/topics.md
       - Error Codes: r1/error-codes.md
+  - G1:
+      - g1/index.md
+      - Guide: g1/guide.md
+      - Services:
+          - Loco: g1/loco.md
+          - Arm: g1/arm.md
+          - Audio: g1/audio.md
+          - Audio Hub: g1/audio-hub.md
+          - GPT: g1/gpt.md
+          - Motion Switcher: g1/motion-switcher.md
+          - Video: g1/video.md
+          - Robot State: g1/robot-state.md
+          - Config: g1/config.md
+          - Bash Runner: g1/bash-runner.md
+          - Robot Type: g1/robot-type.md
+          - Remote Connection: g1/remote-connection.md
+      - Streams:
+          - Media: g1/media.md
+          - Wireless Controller: g1/wireless-controller.md
+          - Topics: g1/topics.md
+      - Error Codes: g1/error-codes.md

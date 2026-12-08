@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://legion1581.github.io/unitree_webrtc_sdk/go2/"><img src="https://img.shields.io/badge/Go2-supported-2ea44f" alt="Go2 supported"></a>
-  <img src="https://img.shields.io/badge/G1-planned-lightgrey" alt="G1 planned">
+  <a href="https://legion1581.github.io/unitree_webrtc_sdk/g1/"><img src="https://img.shields.io/badge/G1-supported-2ea44f" alt="G1 supported"></a>
   <a href="https://legion1581.github.io/unitree_webrtc_sdk/r1/"><img src="https://img.shields.io/badge/R1-supported-2ea44f" alt="R1 supported"></a>
   <img src="https://img.shields.io/badge/H2-planned-lightgrey" alt="H2 planned">
   <img src="https://img.shields.io/badge/As2-planned-lightgrey" alt="As2 planned">
@@ -34,7 +34,7 @@ Every Unitree robot runs a `webrtc_bridge`, the channel the Unitree app uses. It
 | Robot | Status | Guide | API reference |
 |---|---|---|---|
 | Go2 (Air / Pro / EDU) | supported | [Go2 guide](https://legion1581.github.io/unitree_webrtc_sdk/go2/guide/) | [Go2 services](https://legion1581.github.io/unitree_webrtc_sdk/go2/) |
-| G1 | planned | | |
+| G1 (Air / EDU) | supported | [G1 guide](https://legion1581.github.io/unitree_webrtc_sdk/g1/guide/) | [G1 services](https://legion1581.github.io/unitree_webrtc_sdk/g1/) |
 | R1 (Air / Pro / EDU) | supported | [R1 guide](https://legion1581.github.io/unitree_webrtc_sdk/r1/guide/) | [R1 services](https://legion1581.github.io/unitree_webrtc_sdk/r1/) |
 | H2 | planned | | |
 | As2 | planned | | |
@@ -151,6 +151,7 @@ python examples/common/async_client.py
 | `examples/common/` | asyncio usage, multiple robots in one script, robot fault reports |
 | `examples/go2/` | Go2 services and streams; see the [Go2 guide](https://legion1581.github.io/unitree_webrtc_sdk/go2/guide/) |
 | `examples/r1/` | R1 motion, gestures, audio and state; see the [R1 guide](https://legion1581.github.io/unitree_webrtc_sdk/r1/guide/) |
+| `examples/g1/` | G1 motion and mimic motions, gestures, audio and state; see the [G1 guide](https://legion1581.github.io/unitree_webrtc_sdk/g1/guide/) |
 
 ## Community
 
