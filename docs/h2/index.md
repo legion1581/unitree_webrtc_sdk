@@ -1,6 +1,6 @@
 # H2
 
-API reference for Unitree **H2** on its latest firmware.
+API reference for Unitree **H2** (Air, EDU) on its latest firmware.
 
 ## Requirements
 
