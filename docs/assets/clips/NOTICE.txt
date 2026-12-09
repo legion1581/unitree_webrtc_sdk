@@ -5,8 +5,7 @@ MuJoCo Menagerie Go2 model), BSD-3-Clause, Copyright (c) Unitree Robotics. They 
 painted mesh packs; the paint (colours, finishes, region splits) follows unitree-mujoco-web
 (https://github.com/legion1581/unitree-mujoco-web, MIT).
 
-The motion clips (assets/clips/<robot>/*.clip) are body poses recorded from a MuJoCo simulation
-of each robot running its own motion controller.
+The motion clips (assets/clips/<robot>/*.clip) are recorded body poses of each motion.
 
 BSD-3-Clause
 

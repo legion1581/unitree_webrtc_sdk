@@ -1,4 +1,4 @@
-// Robot motion clips for the docs: replays body poses recorded from the MuJoCo simulation in 3D.
+// Robot motion clips for the docs: replays recorded body poses in 3D.
 //
 //   <div class="robot-clip" data-robot="r1" data-clips="dance1:Dance1,kungfu:KungFu"></div>
 //
