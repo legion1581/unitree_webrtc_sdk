@@ -22,7 +22,7 @@ sub.Init(lambda msg: print(msg.fsm_id))
 | `rt/lf/secondary_imu` | | struct | Second IMU | [below](#rtlfsecondary_imu) |
 | `rt/lf/battery_alarm` | | string | Battery alarm text | |
 | `rt/arm/action/state` | | string (JSON) | Current gesture, 10 Hz while one runs | [Arm](arm.md#action-state-topic) |
-| `rt/audio_msg/filter` | | string (JSON) | Speaker playback start / end | [Audio](audio.md#playback-state-topic) |
+| `rt/audio_msg/filter` | | string (JSON) | Speaker playback start / end | [Audio & VUI](audio.md#playback-state-topic) |
 | `rt/gptflowfeedback` | | string (JSON) | Voice assistant answers | [GPT](gpt.md#rtgptflowfeedback) |
 | `rt/servicestate` | | string | Service status reports | [Robot State](robot-state.md) |
 | `rt/selftest` | | string | Self-test output lines | [Bash Runner](bash-runner.md#self-test) |
@@ -129,7 +129,7 @@ The second IMU, with the fields of [IMU state](#imu-state).
 | Lidar and point-cloud topics | Not forwarded |
 | Dex3 hand commands (`rt/dex3/*/cmd`) | Not forwarded |
 | `rt/audiohub/player/state` | Does not exist on H2; use `rt/audio_msg/filter` |
-| `rt/multiplestate` | Does not exist on H2; read the values with the [Audio](audio.md) getters |
+| `rt/multiplestate` | Does not exist on H2; read the values with the [Audio & VUI](audio.md) getters |
 | `rt/config_change_status` | Not forwarded; poll `ConfigClient.Meta` |
 
 H2 has no camera or audio tracks over WebRTC.

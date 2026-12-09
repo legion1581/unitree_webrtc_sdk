@@ -104,3 +104,7 @@ class AsyncAudioClient(Client):
 
 
 AudioClient = make_blocking(AsyncAudioClient, doc="Speech, volume, voice assistant settings and head LED (``voice``).")
+
+# VUI (voice user interface) names for the same client: this is the robot's voice user interface service.
+AsyncVuiClient = AsyncAudioClient
+VuiClient = AudioClient

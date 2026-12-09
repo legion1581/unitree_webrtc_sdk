@@ -9,9 +9,9 @@ The robot speaker's audio library: upload, list, play, rename and delete audio f
 | Async twin | `AsyncAudioHubClient` |
 | Player | `unitree_webrtc_sdk.r1.audiohub.audio_player.AudioPlayer` (upload + play in one call) |
 | Constants | `unitree_webrtc_sdk.r1.audiohub.audiohub_api` (`AUDIOHUB_API_ID_*`, `AUDIOHUB_MAX_FILE_SIZE`, `AUDIOHUB_MAX_DURATION`, `AUDIOHUB_SAMPLE_RATE`, `AUDIOHUB_ERR_*`) |
-| State topic | `rt/audio_msg/filter` (see [Audio](audio.md#playback-state-topic)) |
+| State topic | `rt/audio_msg/filter` (see [Audio & VUI](audio.md#playback-state-topic)) |
 
-The service does not answer api_id 1 or unknown api_ids. Library files are played through the [Audio](audio.md) (`voice`) service.
+The service does not answer api_id 1 or unknown api_ids. Library files are played through the [Audio & VUI](audio.md) (`voice`) service.
 
 R1's audio hub is smaller than Go2's: there are no play modes, no pause / resume, no megaphone and no built-in clips.
 

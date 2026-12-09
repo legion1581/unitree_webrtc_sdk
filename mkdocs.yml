@@ -150,7 +150,7 @@ nav:
       - Services:
           - Loco: r1/loco.md
           - Arm: r1/arm.md
-          - Audio: r1/audio.md
+          - Audio & VUI: r1/audio.md
           - Audio Hub: r1/audio-hub.md
           - GPT: r1/gpt.md
           - Motion Switcher: r1/motion-switcher.md
@@ -171,7 +171,7 @@ nav:
       - Services:
           - Loco: g1/loco.md
           - Arm: g1/arm.md
-          - Audio: g1/audio.md
+          - Audio & VUI: g1/audio.md
           - Audio Hub: g1/audio-hub.md
           - GPT: g1/gpt.md
           - Motion Switcher: g1/motion-switcher.md
@@ -192,7 +192,7 @@ nav:
       - Services:
           - Loco: h2/loco.md
           - Arm: h2/arm.md
-          - Audio: h2/audio.md
+          - Audio & VUI: h2/audio.md
           - GPT: h2/gpt.md
           - Motion Switcher: h2/motion-switcher.md
           - Robot State: h2/robot-state.md

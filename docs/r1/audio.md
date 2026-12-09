@@ -1,12 +1,14 @@
-# Audio · R1
+# Audio & VUI · R1
 
 Speech (offline TTS), speaker volume, head LED, WAV playback and the voice assistant settings (mode, wake-up name, speech recognition, offline voice commands).
+
+VUI stands for **voice user interface**. On this robot it is reached through the `voice` service, so the client is also available as `VuiClient` (async `AsyncVuiClient`): the same class under a second name.
 
 | | |
 |---|---|
 | Service | `voice` (`rt/api/voice/request`) |
-| Client | `unitree_webrtc_sdk.r1.audio.r1_audio_client.AudioClient` |
-| Async twin | `AsyncAudioClient` |
+| Client | `unitree_webrtc_sdk.r1.audio.r1_audio_client.AudioClient` (alias `VuiClient`) |
+| Async twin | `AsyncAudioClient` (alias `AsyncVuiClient`) |
 | Constants | `unitree_webrtc_sdk.r1.audio.r1_audio_api` (`ROBOT_API_ID_AUDIO_*`, `TTS_SPEAKER_*`, `VUI_MODE_*`, `AUDIO_PLAY_STATE_TOPIC`, `AUDIO_ERR_FAILED`) |
 | State topic | `rt/audio_msg/filter` |
 | Error code | Every failure is **`100`** (bad JSON, missing key, value out of range, cannot play) |

@@ -30,7 +30,7 @@ The bridge forwards these RPC services (`rt/api/<service>/request`).
 |---|---|---|---|
 | `sport` | `LocoClient`, `LocoStateMonitor` | `h2.loco.h2_loco_client`, `h2.loco.h2_loco_state` | [Loco](loco.md) |
 | `arm` | `H2ArmActionClient` | `h2.arm.h2_arm_action_client` | [Arm](arm.md) |
-| `voice` | `AudioClient` | `h2.audio.h2_audio_client` | [Audio](audio.md) |
+| `voice` | `AudioClient` / `VuiClient` | `h2.audio.h2_audio_client` | [Audio & VUI](audio.md) |
 | `gpt` | `GptClient` | `h2.gpt.gpt_client` | [GPT](gpt.md) |
 | `motion_switcher` | `MotionSwitcherClient` | `comm.motion_switcher.motion_switcher_client` | [Motion Switcher](motion-switcher.md) |
 | `robot_state` | `RobotStateClient` | `h2.robot_state.robot_state_client` | [Robot State](robot-state.md) |
@@ -83,7 +83,7 @@ loco.StopMove()
 | `rt/lf/secondary_imu` | Second IMU | [Topics](topics.md#rtlfsecondary_imu) |
 | `rt/lf/battery_alarm` | Battery alarm text | [Topics](topics.md) |
 | `rt/arm/action/state` | Current gesture | [Arm](arm.md#action-state-topic) |
-| `rt/audio_msg/filter` | Speaker playback start / end | [Audio](audio.md#playback-state-topic) |
+| `rt/audio_msg/filter` | Speaker playback start / end | [Audio & VUI](audio.md#playback-state-topic) |
 | `rt/gptflowfeedback` | Voice assistant answers | [GPT](gpt.md#rtgptflowfeedback) |
 | `rt/servicestate` | Service status reports | [Robot State](robot-state.md) |
 | `rt/selftest` | Self-test output | [Bash Runner](bash-runner.md#self-test) |
@@ -95,8 +95,9 @@ The complete list, with fields, is on [Topics](topics.md).
 
 - `rt/lowcmd` (low-level motor control), `rt/arm_sdk` (arm joint control) and the full-rate `rt/lowstate` / `rt/sportmodestate`.
 - The head camera: `videohub` and the WebRTC video track are not supported for H2 in this release.
-- WebRTC audio tracks and the audio hub: H2 has no `audiohub` service. Speech and WAV files on the robot play through [Audio](audio.md).
+- WebRTC audio tracks and the audio hub: H2 has no `audiohub` service. Speech and WAV files on the robot play through [Audio & VUI](audio.md).
 - `voice` PlayStream (1003): it needs a binary payload that the bridge does not forward. ASR (1002) is not served.
+- The Go2-style `vui` service is not reachable over WebRTC on H2: volume, LED and the voice assistant settings are in [Audio & VUI](audio.md).
 - Lidar and point-cloud topics.
 
 Not exposed by the SDK:

@@ -39,7 +39,7 @@ The bridge forwards exactly these RPC services (`rt/api/<service>/request`).
 |---|---|---|---|
 | `sport` | `LocoClient` | `g1.loco.g1_loco_client` | [Loco](loco.md) |
 | `arm` | `G1ArmActionClient` | `g1.arm.g1_arm_action_client` | [Arm](arm.md) |
-| `voice` | `AudioClient` | `g1.audio.g1_audio_client` | [Audio](audio.md) |
+| `voice` | `AudioClient` / `VuiClient` | `g1.audio.g1_audio_client` | [Audio & VUI](audio.md) |
 | `audiohub` | `AudioHubClient`, `AudioPlayer` | `g1.audiohub.audiohub_client`, `g1.audiohub.audio_player` | [Audio Hub](audio-hub.md) |
 | `gpt` | `GptClient` | `g1.gpt.gpt_client` | [GPT](gpt.md) |
 | `motion_switcher` | `MotionSwitcherClient` | `comm.motion_switcher.motion_switcher_client` | [Motion Switcher](motion-switcher.md) |
@@ -94,7 +94,7 @@ loco.StopMove()
 | `rt/lf/secondary_imu` | Second IMU | [Topics](topics.md#rtlfsecondary_imu) |
 | `rt/lf/battery_alarm` | Battery alarm text | [Topics](topics.md) |
 | `rt/arm/action/state` | Current gesture | [Arm](arm.md#action-state-topic) |
-| `rt/audio_msg/filter` | Speaker playback start / end | [Audio](audio.md#playback-state-topic) |
+| `rt/audio_msg/filter` | Speaker playback start / end | [Audio & VUI](audio.md#playback-state-topic) |
 | `rt/gptflowfeedback` | Voice assistant answers | [GPT](gpt.md#rtgptflowfeedback) |
 | `rt/servicestate` | Service status reports | [Robot State](robot-state.md) |
 | `rt/selftest` | Self-test output | [Bash Runner](bash-runner.md#self-test) |
@@ -108,7 +108,8 @@ The complete list, with fields, is on [Topics](topics.md).
 - Lidar and point-cloud topics.
 - WebRTC audio tracks (`unitree_webrtc_sdk.media.AudioReceiver` / `media.AudioPlayer`). Play audio with the G1 [`AudioPlayer`](audio-hub.md#audioplayer). See [Media](media.md).
 - `voice` PlayStream (1003): it needs a binary payload that the bridge does not forward. Play files with [`AudioPlayer`](audio-hub.md#audioplayer) instead. ASR (1002) is not served.
-- The Go2 services `vui`, `obstacles_avoid`, `uwbswitch`, `pet`, `programming_actuator`, `fourg_agent` and `assistant_recorder` do not exist on G1.
+- The Go2-style `vui` service is not reachable over WebRTC on G1: volume, LED and the voice assistant settings are in [Audio & VUI](audio.md).
+- The Go2 services `obstacles_avoid`, `uwbswitch`, `pet`, `programming_actuator`, `fourg_agent` and `assistant_recorder` do not exist on G1.
 
 Not exposed by the SDK:
 

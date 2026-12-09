@@ -2,6 +2,16 @@
 
 All notable changes to `unitree-webrtc-sdk`. The SDK targets the latest firmware of every robot.
 
+## Unreleased
+
+### Added
+
+- R1, G1 and H2: `VuiClient` / `AsyncVuiClient`, second names for the `voice` client (`AudioClient`). VUI = voice user interface.
+
+### Changed
+
+- Docs: the R1, G1 and H2 "Audio" pages are now "Audio & VUI" and say that the Go2-style `vui` service is not reachable over WebRTC on these robots.
+
 ## 1.3.1 — 2026-12-08
 
 ### Changed
