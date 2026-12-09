@@ -454,10 +454,13 @@ function getDialog() {
 function openClip(marker) {
   const d = getDialog();
   if (d.open) d.close();
-  // title: the code in the marker's cell (API rows), else the next cell (FSM-state rows: the state name)
+  // title: the code in the marker's cell (API rows), else the next cell (FSM-state rows: the state name),
+  // else the clip label (dance tables, where the next cell is just the duration)
   const cell = marker.closest('td'), code = cell.querySelector('code'), next = cell.nextElementSibling;
+  const nextText = next ? next.textContent.trim() : '';
   d.querySelector('.clip-dialog__title').textContent =
-    (code && code.textContent) || (next && next.textContent.trim()) || (marker.dataset.clips || '').split(',')[0].split(':').pop() || '';
+    (code && code.textContent) || (/^[\d.\s]*$/.test(nextText) ? '' : nextText) ||
+    (marker.dataset.clips || '').split(',')[0].split(':').pop() || '';
   const el = document.createElement('div');
   el.className = 'robot-clip';
   el.dataset.robot = marker.dataset.robot;
